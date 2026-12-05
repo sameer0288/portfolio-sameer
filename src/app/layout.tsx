@@ -33,7 +33,6 @@ export const metadata: Metadata = {
     lastName: "Ali",
   },
   twitter: { card: "summary_large_image", title: SEO.shortTitle, description: SEO.description },
-  icons: { icon: "/icon.svg" },
   // Paste the code from Google Search Console into GOOGLE_SITE_VERIFICATION to verify ownership.
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
