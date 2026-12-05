@@ -1,315 +1,79 @@
 "use client";
 
-import React, { useState } from "react";
-import { Mail, Phone, Send, FileDown, CheckCircle2, AlertCircle, ArrowUpRight } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { SocialLinks } from "./SocialLinks";
+
+const { email, phone } = PORTFOLIO_DATA.personal;
+type Status = { kind: "idle" | "sending" | "ok" | "error"; text?: string };
 
 export function ContactSection() {
-  const { personal } = PORTFOLIO_DATA;
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-    botField: "", // Honeypot
-  });
-
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [responseMsg, setResponseMsg] = useState("");
-  const [mailtoFallback, setMailtoFallback] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
-
-  const validate = () => {
-    const errors: { [key: string]: string } = {};
-    if (!formData.name.trim() || formData.name.trim().length < 2) {
-      errors.name = "Please enter your name (min 2 characters).";
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      errors.email = "Please enter a valid email address.";
-    }
-    if (!formData.message.trim() || formData.message.trim().length < 10) {
-      errors.message = "Please include a message (at least 10 characters).";
-    }
-    setFieldErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!validate()) return;
-
-    setStatus("submitting");
-    setResponseMsg("");
-
+    const formEl = e.currentTarget; // React clears currentTarget after the await below
+    const form = new FormData(formEl);
+    const payload = Object.fromEntries(form.entries());
+    setStatus({ kind: "sending" });
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
-
       const data = await res.json();
-
-      if (!res.ok) {
-        setStatus("error");
-        setResponseMsg(data.error || "Failed to submit message. Please try direct email.");
-        return;
-      }
-
-      setStatus("success");
-      setResponseMsg(data.message || "Message received successfully!");
+      if (!res.ok) return setStatus({ kind: "error", text: data.error || "Could not send. Email me directly instead." });
       if (data.mailtoFallback) {
-        setMailtoFallback(data.mailtoFallback);
+        window.location.href = data.mailtoFallback;
+        return setStatus({ kind: "ok", text: "Opening your email app with the message filled in." });
       }
-      setFormData({ name: "", email: "", subject: "", message: "", botField: "" });
+      formEl.reset();
+      setStatus({ kind: "ok", text: data.message || "Sent. I'll reply soon." });
     } catch {
-      setStatus("error");
-      setResponseMsg("Network error. Please use direct email to reach Sameer.");
+      setStatus({ kind: "error", text: "Network error. Email me directly instead." });
     }
-  };
+  }
+
+  const field = "w-full border border-[var(--line-strong)] bg-transparent px-4 py-3 text-base outline-none focus:border-[var(--red)]";
 
   return (
-    <section id="contact" className="py-20 sm:py-28 relative border-t border-[var(--border)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Left Column: Direct Info & CTAs */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[var(--accent)] text-xs font-mono font-semibold mb-2">
-              <Mail className="w-3.5 h-3.5" />
-              <span>Get in Touch</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text)] leading-tight">
-              Tell me about the role <span className="text-[var(--accent)]">or the problem.</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-              I am open to software engineer roles and selective contract work. A short note with the team, stack, and what you need built is enough.
-            </p>
-
-            {/* Direct Channels */}
-            <div className="cosmic-panel p-6 rounded-2xl border border-[var(--border)] space-y-4 pt-6">
-              <a
-                href={`mailto:${personal.email}`}
-                className="flex items-center gap-3.5 text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-[var(--panel-solid)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] group-hover:scale-110 transition-transform">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono text-[var(--text-muted)] uppercase">Direct Email</div>
-                  <div className="font-semibold">{personal.email}</div>
-                </div>
-              </a>
-
-              <a
-                href={`tel:${personal.phone}`}
-                className="flex items-center gap-3.5 text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-[var(--panel-solid)] border border-[var(--border)] flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-mono text-[var(--text-muted)] uppercase">Phone / WhatsApp</div>
-                  <div className="font-semibold">{personal.phone}</div>
-                </div>
-              </a>
-
-              <div className="pt-4 border-t border-[var(--border)] flex items-center gap-3">
-                <a
-                  href={personal.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] hover:border-[var(--accent)] text-xs font-mono text-[var(--text)] flex items-center gap-2 transition-colors"
-                >
-                  <GithubIcon className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                </a>
-
-                <a
-                  href={personal.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] hover:border-[var(--accent)] text-xs font-mono text-[var(--text)] flex items-center gap-2 transition-colors"
-                >
-                  <LinkedinIcon className="w-3.5 h-3.5" />
-                  <span>LinkedIn</span>
-                </a>
-
-                <a
-                  href={personal.resumeUrl}
-                  download="Sameer_Ali_Resume.pdf"
-                  className="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] hover:border-[var(--accent)] text-xs font-mono text-[var(--accent)] flex items-center gap-2 transition-colors ml-auto"
-                >
-                  <FileDown className="w-3.5 h-3.5" />
-                  <span>PDF CV</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Interactive Form */}
-          <div className="lg:col-span-7">
-            <div className="cosmic-panel p-6 sm:p-8 rounded-2xl border border-[var(--border)]">
-              <h3 className="text-xl font-bold text-[var(--text)] mb-2">
-                Send a message
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] mb-6">
-                I read every note. If email delivery is unavailable, the form still gives you a mail link.
-              </p>
-
-              {status === "success" ? (
-                <div className="p-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center space-y-4 animate-in fade-in">
-                  <CheckCircle2 className="w-10 h-10 text-[var(--accent)] mx-auto" />
-                  <h4 className="text-lg font-bold text-[var(--text)]">Message Logged</h4>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-md mx-auto">
-                    {responseMsg}
-                  </p>
-                  {mailtoFallback && (
-                    <a
-                      href={mailtoFallback}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-dark)] font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
-                    >
-                      <span>Open in Mail Client</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  <div className="pt-2">
-                    <button
-                      onClick={() => setStatus("idle")}
-                      className="text-xs text-[var(--text-muted)] hover:text-[var(--text)] underline"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                  {/* Honeypot field (hidden from genuine users) */}
-                  <input
-                    type="text"
-                    name="botField"
-                    value={formData.botField}
-                    onChange={(e) => setFormData({ ...formData, botField: e.target.value })}
-                    className="hidden"
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-xs font-mono text-[var(--text-muted)] mb-1.5 uppercase">
-                        Your Name *
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => {
-                          setFormData({ ...formData, name: e.target.value });
-                          if (fieldErrors.name) setFieldErrors({ ...fieldErrors, name: "" });
-                        }}
-                        placeholder="e.g. Alex Mercer"
-                        className={`w-full px-4 py-2.5 rounded-xl border bg-[var(--panel)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all ${
-                          fieldErrors.name ? "border-rose-500" : "border-[var(--border)]"
-                        }`}
-                      />
-                      {fieldErrors.name && (
-                        <p className="text-[11px] text-rose-400 mt-1 font-mono">{fieldErrors.name}</p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-email" className="block text-xs font-mono text-[var(--text-muted)] mb-1.5 uppercase">
-                        Your Email *
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => {
-                          setFormData({ ...formData, email: e.target.value });
-                          if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: "" });
-                        }}
-                        placeholder="alex@company.com"
-                        className={`w-full px-4 py-2.5 rounded-xl border bg-[var(--panel)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all ${
-                          fieldErrors.email ? "border-rose-500" : "border-[var(--border)]"
-                        }`}
-                      />
-                      {fieldErrors.email && (
-                        <p className="text-[11px] text-rose-400 mt-1 font-mono">{fieldErrors.email}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-mono text-[var(--text-muted)] mb-1.5 uppercase">
-                      Subject / Role Title
-                    </label>
-                    <input
-                      id="contact-subject"
-                      type="text"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="e.g. SDE Opportunity / Technical Collaboration"
-                      className="w-full px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--panel)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-message" className="block text-xs font-mono text-[var(--text-muted)] mb-1.5 uppercase">
-                      Message *
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) => {
-                        setFormData({ ...formData, message: e.target.value });
-                        if (fieldErrors.message) setFieldErrors({ ...fieldErrors, message: "" });
-                      }}
-                      placeholder="Share details about the role, technical challenge, or project scope..."
-                      className={`w-full px-4 py-2.5 rounded-xl border bg-[var(--panel)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all resize-y ${
-                        fieldErrors.message ? "border-rose-500" : "border-[var(--border)]"
-                      }`}
-                    />
-                    {fieldErrors.message && (
-                      <p className="text-[11px] text-rose-400 mt-1 font-mono">{fieldErrors.message}</p>
-                    )}
-                  </div>
-
-                  {status === "error" && (
-                    <div className="p-3 rounded-lg border border-rose-500/30 bg-rose-500/10 flex items-center gap-2 text-xs text-[var(--danger)]">
-                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                      <span>{responseMsg}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="btn-primary w-full px-6 py-3.5 text-sm disabled:opacity-60"
-                  >
-                    {status === "submitting" ? (
-                      <>
-                        <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                        <span>Sending…</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Send message</span>
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+    <section id="contact" aria-labelledby="contact-title" className="section bg-[var(--ink)] text-[var(--paper)]">
+      <div className="wrap grid gap-14 lg:grid-cols-2">
+        <div>
+          <p className="kicker text-white/70">Contact</p>
+          <h2 id="contact-title" className="display mt-5 text-6xl text-white sm:text-8xl">
+            Let&apos;s build <span className="text-[var(--red)]">something.</span>
+          </h2>
+          <a href={`mailto:${email}`} className="mt-10 block break-all font-display text-2xl font-bold text-white underline decoration-[var(--red)] decoration-2 underline-offset-8 sm:text-3xl">
+            {email}
+          </a>
+          <p className="mt-4 font-mono text-sm text-white/70">{phone} · India · open to relocate</p>
+          <SocialLinks className="mt-8 [&_.icon-btn]:border-white/30 [&_.icon-btn]:text-white [&_.icon-btn:hover]:bg-white [&_.icon-btn:hover]:text-[var(--ink)]" />
         </div>
+
+        <form onSubmit={onSubmit} className="grid gap-4 text-white [&_input]:border-white/40 [&_textarea]:border-white/40" noValidate>
+          <label className="grid gap-2">
+            <span className="label text-white/60">Name</span>
+            <input name="name" required minLength={2} maxLength={100} autoComplete="name" className={field} />
+          </label>
+          <label className="grid gap-2">
+            <span className="label text-white/60">Email</span>
+            <input name="email" type="email" required autoComplete="email" className={field} />
+          </label>
+          <label className="grid gap-2">
+            <span className="label text-white/60">Message</span>
+            <textarea name="message" required rows={5} maxLength={2000} className={field} />
+          </label>
+          {/* Honeypot: hidden from people, filled by bots */}
+          <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          <button type="submit" disabled={status.kind === "sending"} className="btn-red justify-self-start disabled:opacity-60">
+            {status.kind === "sending" ? "Sending…" : "Send message"}
+          </button>
+          <p role="status" aria-live="polite" className={`min-h-[1.5em] text-sm ${status.kind === "error" ? "text-[#ff8a7a]" : "text-white/80"}`}>
+            {status.text}
+          </p>
+        </form>
       </div>
     </section>
   );

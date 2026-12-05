@@ -4,87 +4,64 @@ import fs from "node:fs";
 import path from "node:path";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 
-test("Portfolio personal info matches verified résumé", () => {
-  assert.equal(PORTFOLIO_DATA.personal.name, "Sameer Ali");
-  assert.equal(PORTFOLIO_DATA.personal.email, "sameersheikh0288@gmail.com");
-  assert.equal(PORTFOLIO_DATA.personal.phone, "+91 8306690288");
-  assert.ok(PORTFOLIO_DATA.personal.github.includes("sameer0288"));
-  assert.equal(PORTFOLIO_DATA.personal.linkedin, "https://www.linkedin.com/in/sameer0288/");
+test("Personal info matches the résumé", () => {
+  const p = PORTFOLIO_DATA.personal;
+  assert.equal(p.name, "Sameer Ali");
+  assert.equal(p.email, "sameersheikh0288@gmail.com");
+  assert.equal(p.phone, "+91 8306690288");
+  assert.equal(p.github, "https://github.com/sameer0288");
+  assert.equal(p.linkedin, "https://www.linkedin.com/in/sameer0288/");
+  assert.equal(p.years, "3.5+");
+  assert.ok(p.resumeDrivePreview.endsWith("/preview"));
 });
 
-test("All 5 required projects exist in exact required order with WebSocket engine removed", () => {
-  const ids = PORTFOLIO_DATA.projects.map((p) => p.id);
-  assert.deepEqual(ids, [
-    "growza",
-    "mprar-crm",
-    "journeywise-ai",
-    "movie-library",
-    "kuanta-ai",
-  ]);
-
-  // Real-Time WebSocket Engine must not exist
-  assert.equal(
-    PORTFOLIO_DATA.projects.some((p) => p.id === "realtime-chat"),
-    false,
-    "Real-Time WebSocket Engine must be removed"
-  );
-
-  const mprar = PORTFOLIO_DATA.projects.find((p) => p.id === "mprar-crm");
-  assert.ok(mprar, "MPRAR CRM should exist");
-  assert.equal(mprar.liveUrl, "https://central.mprar.com/");
-  assert.ok(mprar.tags.includes("PostgreSQL"));
-
-  const growza = PORTFOLIO_DATA.projects.find((p) => p.id === "growza");
-  assert.ok(growza, "Growza should exist");
-  assert.equal(growza.liveUrl, "https://www.growza.me/");
-
-  const journeyWise = PORTFOLIO_DATA.projects.find((p) => p.id === "journeywise-ai");
-  assert.ok(journeyWise, "JourneyWise AI should exist");
-  assert.equal(journeyWise.liveUrl, "https://journeywise-ai.vercel.app/");
-
-  const kuanta = PORTFOLIO_DATA.projects.find((p) => p.id === "kuanta-ai");
-  assert.ok(kuanta, "Kuanta AI should exist");
-  assert.equal(kuanta.liveUrl, "https://kuanta.ai/");
-  assert.ok(kuanta.description.includes("Milvus"));
-  assert.ok(kuanta.description.includes("3M+"));
-
-  const movieLib = PORTFOLIO_DATA.projects.find((p) => p.id === "movie-library");
-  assert.ok(movieLib, "Movie Library should exist");
-  assert.equal(movieLib.liveUrl, "https://movie-library-flame.vercel.app/");
-  assert.equal(movieLib.githubUrl, "https://github.com/sameer0288/movie-library");
+test("Featured projects carry the verified links and numbers", () => {
+  const byId = Object.fromEntries(PORTFOLIO_DATA.projects.map((p) => [p.id, p]));
+  assert.equal(byId["kuanta-ai"].liveUrl, "https://kuanta.ai/");
+  assert.ok(byId["kuanta-ai"].built.some((b) => b.includes("10M+") && b.includes("Milvus")));
+  assert.equal(byId["mprar-crm"].liveUrl, "https://mprar.com/");
+  assert.ok(byId["mprar-crm"].impact.includes("28 companies"));
+  assert.equal(byId["growza"].liveUrl, "https://www.growza.me/");
+  assert.equal(byId["slotsync"].githubUrl, "https://github.com/sameer0288/SlotSync");
+  assert.ok(byId["slotsync"].stack.includes("C#"));
 });
 
-test("Experience history reflects verified roles from résumé", () => {
-  const companies = PORTFOLIO_DATA.experience.map((e) => e.company);
-  assert.ok(companies.includes("Techdome"));
-  assert.ok(companies.some((c) => c.includes("Kuanta")));
-  assert.ok(companies.some((c) => c.includes("Tata Consultancy Services")));
-  assert.ok(companies.includes("Markoknow"));
+test("Every project index is unique and every link is https", () => {
+  const indexes = PORTFOLIO_DATA.projects.map((p) => p.index);
+  assert.equal(new Set(indexes).size, indexes.length);
+  const urls = [...PORTFOLIO_DATA.projects, ...PORTFOLIO_DATA.moreProjects].flatMap((p) => [p.liveUrl, p.githubUrl]).filter(Boolean) as string[];
+  for (const u of urls) assert.ok(u.startsWith("https://"), u);
 });
 
-test("Public resume PDF files exist on disk", () => {
-  const resume1 = path.join(process.cwd(), "public", "Sameer_Ali_Resume.pdf");
-  const resume2 = path.join(process.cwd(), "public", "assets", "Sameer-Ali-Resume.pdf");
-  assert.ok(fs.existsSync(resume1), "public/Sameer_Ali_Resume.pdf must exist");
-  assert.ok(fs.existsSync(resume2), "public/assets/Sameer-Ali-Resume.pdf must exist");
-  assert.ok(fs.statSync(resume1).size > 100000, "Resume file must be a non-empty genuine PDF");
+test("Experience reflects the four verified roles, latest first", () => {
+  assert.deepEqual(PORTFOLIO_DATA.experience.map((e) => e.id), ["techdome", "kuanta", "tcs", "markoknow"]);
 });
 
-test("Markoknow certificate and LOR credentials match verified Drive document", () => {
-  const markoknow = PORTFOLIO_DATA.experience.find((e) => e.company === "Markoknow");
-  assert.ok(markoknow, "Markoknow entry must exist");
+test("Résumé PDFs exist on disk", () => {
+  for (const rel of ["public/Sameer_Ali_Resume.pdf", "public/assets/Sameer-Ali-Resume.pdf"]) {
+    const file = path.join(process.cwd(), rel);
+    assert.ok(fs.existsSync(file), rel);
+    assert.ok(fs.statSync(file).size > 100000, `${rel} must be a real PDF`);
+  }
+});
+
+test("Markoknow certificate matches the Drive document", () => {
+  const markoknow = PORTFOLIO_DATA.experience.find((e) => e.id === "markoknow");
+  assert.ok(markoknow);
   assert.equal(markoknow.certificateId, "110080");
   assert.equal(markoknow.certificateBadge, "Silver Belt Badge");
-  assert.equal(
-    markoknow.certificateUrl,
-    "https://drive.google.com/file/d/1XbJS6dSRiW62hg5Lz29BGc-0ojNn38PR/view?usp=sharing"
-  );
+  assert.equal(markoknow.certificateUrl, "https://drive.google.com/file/d/1XbJS6dSRiW62hg5Lz29BGc-0ojNn38PR/view?usp=sharing");
+  assert.ok(PORTFOLIO_DATA.certifications.some((c) => c.certificateId === "110080"));
+});
 
-  const certImage = path.join(process.cwd(), "public", "images", "certifications", "markoknow-certificate.png");
-  assert.ok(fs.existsSync(certImage), "Markoknow certificate image must exist in public directory");
-  assert.ok(fs.statSync(certImage).size > 50000, "Certificate image must be valid and non-empty");
-
-  const certItem = PORTFOLIO_DATA.certifications.find((c) => c.issuer.includes("Markoknow"));
-  assert.ok(certItem, "Markoknow must be listed under verified certifications");
-  assert.equal(certItem.certificateId, "110080");
+test("Structured data describes Sameer as Full Stack / AI Developer / SDE with profile links", async () => {
+  const { personJsonLd, SEO } = await import("@/lib/site");
+  const graph = personJsonLd()["@graph"] as Record<string, unknown>[];
+  const person = graph.find((n) => n["@type"] === "Person") as Record<string, unknown>;
+  assert.equal(person.name, "Sameer Ali");
+  const occupations = (person.hasOccupation as { name: string }[]).map((o) => o.name);
+  assert.deepEqual(occupations, ["Full Stack Developer", "AI Developer", "Software Development Engineer"]);
+  assert.ok((person.sameAs as string[]).includes("https://github.com/sameer0288"));
+  assert.ok(SEO.title.includes("Full Stack Developer") && SEO.title.includes("AI Developer"));
+  assert.ok(SEO.description.length <= 160, `description is ${SEO.description.length} chars`);
 });

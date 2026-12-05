@@ -1,436 +1,310 @@
 export interface Project {
   id: string;
+  index: string;
   title: string;
-  tagline: string;
-  category: "AI & GenAI" | "Product Engineering" | "Workforce & Enterprise" | "Full Stack";
-  description: string;
-  longDescription: string;
-  role: string;
-  verifiedStatus: "Professional Contribution" | "Live Product" | "Creator & Lead" | "Open Source / Showcase";
-  tags: string[];
-  metrics?: string[];
+  kind: string;
+  summary: string;
+  built: string[];
+  impact: string;
+  stack: string[];
   liveUrl?: string;
   githubUrl?: string;
   imageUrl?: string;
-  accentColor?: string;
-  featured: boolean;
-  codeSnippet?: {
-    language: string;
-    code: string;
-    caption: string;
-  };
+}
+
+export interface MoreProject {
+  title: string;
+  what: string;
+  stack: string;
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export interface ExperienceItem {
   id: string;
+  chapter: string;
   company: string;
+  companyUrl?: string;
   role: string;
   period: string;
   location: string;
-  type: string;
-  summary: string;
+  headline: string;
   bullets: string[];
-  technologies: string[];
+  stack: string[];
   certificateUrl?: string;
-  certificateTitle?: string;
   certificateId?: string;
   certificateBadge?: string;
-  certificateImage?: string;
 }
 
-export interface SkillCategory {
+export interface SkillGroup {
   title: string;
-  iconName: string;
-  description: string;
-  skills: { name: string; highlight?: boolean }[];
-}
-
-export interface EducationItem {
-  institution: string;
-  degree: string;
-  period: string;
-  grade: string;
-  honors?: string;
+  skills: string[];
 }
 
 export interface CertificationItem {
   title: string;
   issuer: string;
-  year?: string;
+  url?: string;
   certificateId?: string;
-  certificateUrl?: string;
-  certificateImage?: string;
-  badge?: string;
 }
+
+const RESUME_DRIVE_ID = "1Bj-riZSYqMKnxaRKNktDy7L4Fc8shkgX";
 
 export const PORTFOLIO_DATA = {
   personal: {
     name: "Sameer Ali",
-    title: "Software Engineer",
-    headline: "Software engineer building full-stack products and applied AI systems.",
-    bio: "I am Sameer Ali, a software engineer with 2.5+ years of experience shipping production web applications and backend systems. I am an SDE-1 at Techdome, where I build EMR services with Node.js, Python, and PostgreSQL. Before that I indexed 3M+ startup records in Milvus at Kuanta, reduced PostgreSQL latency by about 30% on SBI YONO 2.0 at TCS, and cut API response time by about 60% with Redis at Markoknow.",
-    location: "Indore / Remote, India",
+    title: "Full-Stack & GenAI Engineer",
+    years: "3.5+",
     email: "sameersheikh0288@gmail.com",
     phone: "+91 8306690288",
     github: "https://github.com/sameer0288",
     linkedin: "https://www.linkedin.com/in/sameer0288/",
+    portfolio: "https://sameerxdev.netlify.app/",
     resumeUrl: "/Sameer_Ali_Resume.pdf",
+    resumeDriveView: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/view?usp=sharing`,
+    resumeDrivePreview: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/preview`,
     avatarUrl: "/images/sameer.jpg",
-    stats: [
-      { label: "Current Role", value: "SDE-1", sub: "Techdome (EMR Platform)" },
-      { label: "DSA Problems", value: "250+", sub: "Competitive platforms" },
-      { label: "Vector Search", value: "3M+", sub: "Records indexed in Milvus" },
-      { label: "Repositories", value: "80+", sub: "GitHub open source & systems" },
-    ],
+    status: {
+      now: "SDE-1 at Techdome, healthcare EMR + AI automation",
+      last: "Kuanta, AI deal scouting over 10M+ startup records",
+      base: "India · open to relocate",
+      looking: "Full-time product and startup teams: full-stack, backend, GenAI",
+    },
   },
+
+  record: [
+    { value: "10M+", label: "startup records scraped and vectorized into Milvus at Kuanta" },
+    { value: "2M+", label: "daily active users on SBI YONO 2.0, supported at TCS" },
+    { value: "~30%", label: "PostgreSQL query latency cut on banking workflows" },
+    { value: "~60%", label: "API response time cut with Redis caching" },
+    { value: "1,000+", label: "local business users on GrowZa, my live SaaS CRM" },
+    { value: "28", label: "companies on MPRAR, the workforce SaaS I built for a UK client" },
+  ],
 
   projects: [
     {
-      id: "growza",
-      title: "Growza",
-      tagline: "Every bill you write is a customer you can bring back",
-      category: "Product Engineering",
-      description: "A business platform helping salons, gyms, cafés & clinics in India manage contactless table/counter ordering and bring customers back through automated WhatsApp retention.",
-      longDescription: "Growza turns daily transactions into a real customer list, then brings people back with intelligent WhatsApp re-engagement—without business owners having to remember who or when. Features frictionless QR menus, live order updates, and customer retention workflows.",
-      role: "Product Engineering & Full Stack",
-      verifiedStatus: "Live Product",
-      imageUrl: "/images/projects/growza.png",
-      accentColor: "#10b981",
-      tags: ["React", "Next.js", "Node.js", "Tailwind CSS", "WhatsApp Workflows", "Customer Retention"],
-      metrics: [
-        "Contactless QR-code ordering with zero app download",
-        "Automated WhatsApp customer re-engagement",
-        "Real-time order sync for salons, gyms, cafés & clinics",
-        "Self-serve merchant onboarding in ~2 minutes",
+      id: "kuanta-ai",
+      index: "01",
+      title: "Kuanta AI",
+      kind: "AI deal scouting · professional work",
+      summary:
+        "Kuanta helps investors, corporates and public institutions discover and evaluate startups against one consistent standard. I worked on the data and search layer behind it.",
+      built: [
+        "Python/FastAPI service that scrapes, cleans and vectorizes 10M+ startup records into Milvus",
+        "RAG-based deal scouting: similarity search for comparable startups and competitor finding",
+        "AI pitch deck evaluation, benchmarked against millions of startups",
+        "REST APIs wired to the React/TypeScript front end and multi-LLM workflows (Claude, Gemini, Perplexity Sonar)",
       ],
-      liveUrl: "https://www.growza.me/",
-      featured: true,
+      impact: "10M+ startup records searchable by meaning, not keywords",
+      stack: ["Python", "FastAPI", "Milvus", "Embeddings", "RAG", "React", "TypeScript"],
+      liveUrl: "https://kuanta.ai/",
+      imageUrl: "/images/projects/kuanta.png",
     },
     {
       id: "mprar-crm",
+      index: "02",
       title: "MPRAR — Central & Pulse",
-      tagline: "Enterprise workforce CRM with super-admin dashboard & mobile attendance",
-      category: "Workforce & Enterprise",
-      description: "Workforce management CRM with two core portals: Central (super-admin management dashboard) and Pulse (employee mobile workforce dashboard) covering clock-in/out, HR workflows, training, and leave management.",
-      longDescription: "Contributed full-stack modules across Central (super-admin management portal) and Pulse (employee mobile-friendly dashboard). Implemented shift clock-in/out verification, leave request approvals, document compliance records, multi-company subscription billing, and robust PostgreSQL database transactions.",
-      role: "Full Stack Engineer (Freelance Contribution)",
-      verifiedStatus: "Professional Contribution",
-      imageUrl: "/images/projects/mprar.png",
-      accentColor: "#a855f7",
-      tags: ["React.js", "Node.js", "PostgreSQL", "HR Workflows", "Role-Based Auth", "REST APIs"],
-      metrics: [
-        "28 Total companies onboarded on Central",
-        "17 Active paying client organizations",
-        "£2,645 Monthly recurring revenue (MRR) tracked",
-        "Pulse module: 596 active seats across 19 companies (68% adoption)",
+      kind: "Workforce SaaS · UK client, freelance",
+      summary:
+        "A workforce management platform for UK companies. Central is the admin portal; Pulse is the employee app for shifts, HR and leave.",
+      built: [
+        "Clock-in/out with shift verification, timesheets, HR records, training and leave approvals",
+        "Role-based access across companies, multi-company subscription billing",
+        "PostgreSQL schema and transactions for audited attendance data",
       ],
-      liveUrl: "https://central.mprar.com/",
-      featured: true,
-      codeSnippet: {
-        language: "sql",
-        caption: "Audited Attendance & Clock-In/Out Transaction",
-        code: `-- PostgreSQL attendance verification query with conflict resolution
-INSERT INTO employee_timesheets (employee_id, shift_id, clock_in_timestamp, location_point)
-VALUES ($1, $2, CURRENT_TIMESTAMP, ST_Point($3, $4))
-ON CONFLICT (employee_id, shift_id) 
-DO UPDATE SET clock_out_timestamp = CURRENT_TIMESTAMP
-WHERE employee_timesheets.clock_out_timestamp IS NULL
-RETURNING id, shift_id, duration_minutes;`,
-      },
+      impact: "1,000+ users across 28 companies (17 paying); helped the client scale and grow revenue",
+      stack: ["React", "Node.js", "PostgreSQL", "REST APIs", "RBAC"],
+      liveUrl: "https://mprar.com/",
+      imageUrl: "/images/projects/mprar-home.png",
+    },
+    {
+      id: "growza",
+      index: "03",
+      title: "GrowZa",
+      kind: "SaaS CRM · my own product",
+      summary:
+        "Every bill a salon, gym, café or clinic writes is a customer they can bring back. GrowZa turns daily billing into a customer list and handles the follow-up.",
+      built: [
+        "QR table and counter ordering with no app download",
+        "Customer lists built automatically from billing",
+        "Automated WhatsApp re-engagement flows",
+      ],
+      impact: "1,000+ local business users",
+      stack: ["Next.js", "React", "Node.js", "Tailwind CSS", "WhatsApp"],
+      liveUrl: "https://www.growza.me/",
+      imageUrl: "/images/projects/growza.png",
+    },
+    {
+      id: "rfp-automation",
+      index: "04",
+      title: "RFP → Proposal Automation",
+      kind: "GenAI workflow · Techdome",
+      summary:
+        "Writing project proposals from client RFPs was slow, manual work. I built an AI flow that reads the RFP and drafts a structured proposal.",
+      built: [
+        "AI automation flow that takes a client RFP as input",
+        "Generates a structured project proposal ready for review",
+      ],
+      impact: "Manual proposal drafting replaced with a repeatable flow that supports business growth",
+      stack: ["LLMs", "Prompt engineering", "AI workflow automation"],
+    },
+    {
+      id: "slotsync",
+      index: "05",
+      title: "SlotSync",
+      kind: "Marketplace + inventory platform · C# / .NET",
+      summary:
+        "Book a meeting room, desk or event space by the hour across 6 cities, with a warehouse and inventory system on the same platform. Built end to end on .NET with a React front end.",
+      built: [
+        "Smart slot finder that respects opening hours in each city's time zone, existing bookings and per-space buffers",
+        "No double booking: server-side overlap checks with optimistic concurrency; 10 simultaneous requests, exactly 1 succeeds",
+        "Holds, simulated payments with idempotency keys, refunds, and an admin analytics dashboard: revenue, utilization, cancellations, peak hours",
+        "Inventory core: stock ledger, FEFO reservations, purchase orders with GST, and 12 roles / 45 permissions enforced per endpoint",
+      ],
+      impact: "124 automated tests, including concurrency tests against a real SQL Server",
+      stack: ["C#", "ASP.NET Core", ".NET 10", "EF Core", "SQL Server", "JWT", "React 19", "TypeScript", "Docker"],
+      githubUrl: "https://github.com/sameer0288/SlotSync",
+      imageUrl: "/images/projects/slotsync-admin.png",
+    },
+    {
+      id: "leadpilot",
+      index: "06",
+      title: "LeadPilot",
+      kind: "Agentic AI · hackathon build",
+      summary:
+        "An autonomous B2B lead discovery platform, built for the TinyFish hackathon. Describe your ideal customer in plain language and agents go find them.",
+      built: ["Agentic AI pipeline that turns a natural-language brief into qualified leads", "TypeScript full-stack app"],
+      impact: "GenAI product designed and shipped end to end",
+      stack: ["TypeScript", "Agentic AI", "LLMs"],
+      githubUrl: "https://github.com/sameer0288/leadpilot",
     },
     {
       id: "journeywise-ai",
+      index: "07",
       title: "JourneyWise AI",
-      tagline: "AI Career Platform with Mock Interview Simulator & Resume Scoring",
-      category: "AI & GenAI",
-      description: "AI-powered career platform providing automated résumé evaluation, scoring rubrics, tailored enhancement recommendations, and mock interview practice.",
-      longDescription: "JourneyWise AI solves the black-box résumé screening barrier for job seekers. Built with Next.js and GenAI APIs, it evaluates résumés against role descriptions with structured rubric scores, semantic keyword match analysis, company intelligence research, and interactive mock interview simulations based on candidate experience.",
-      role: "Creator & Lead Developer",
-      verifiedStatus: "Live Product",
+      kind: "AI career co-pilot · my own product",
+      summary: "An LLM platform that scores résumés, runs mock interviews and shows the gap between a résumé and a job description.",
+      built: ["Résumé scoring against a structured rubric", "Mock interview practice with instant feedback", "Résumé vs JD gap analysis"],
+      impact: "GenAI product built end to end",
+      stack: ["Next.js", "TypeScript", "LLM APIs"],
       imageUrl: "/images/projects/journeywise.png",
-      accentColor: "#38bdf8",
-      tags: ["Next.js", "GenAI / LLMs", "TypeScript", "Tailwind CSS", "ATS Analysis", "Prompt Engineering"],
-      metrics: [
-        "72/100 Readiness scoring rubric",
-        "Interactive AI Mock Interview Simulator",
-        "Resume vs JD Gap Analysis",
-        "Mock interview practice with instant AI feedback",
-      ],
-      liveUrl: "https://journeywise-ai.vercel.app/",
-      featured: true,
-      codeSnippet: {
-        language: "typescript",
-        caption: "Structured ATS Parsing & Rubric Evaluation Pipeline",
-        code: `// JourneyWise AI - Schema-grounded rubric evaluation
-export async function evaluateResumeAgainstATS(resumeText: string, jobDescription: string) {
-  const prompt = \`Evaluate candidate resume against target role requirements.
-Return JSON strictly adhering to schema:
-{ readinessScore: number, strengths: string[], missingKeywords: string[], gaps: string[] }\`;
-  return await llmClient.generateStructuredOutput({ prompt, context: { resumeText, jobDescription } });
-}`,
-      },
-    },
-    {
-      id: "movie-library",
-      title: "Movie Library Platform",
-      tagline: "Full-stack cinematic discovery platform consuming TMDB REST APIs",
-      category: "Full Stack",
-      description: "A full-stack movie discovery platform with dynamic search, genre filtering, watch playlists, and TMDB REST API integration over large catalogs.",
-      longDescription: "Movie Library provides an immersive cinematic interface featuring dynamic TMDB REST API integration, debounced search queries, poster caching, playlist management, trailers, and score breakdowns (e.g. Spider-Man: Brand New Day 2026). Engineered with a React frontend and Node.js backend.",
-      role: "Lead Full Stack Developer",
-      verifiedStatus: "Live Product",
-      imageUrl: "/images/projects/movie-library.png",
-      accentColor: "#ef4444",
-      tags: ["React", "Node.js", "Express", "REST APIs", "TMDB", "Debounced Search", "Vercel"],
-      metrics: [
-        "Dynamic TMDB catalog queries with rating breakdowns (e.g. 8.4 score)",
-        "Zero-flicker debounced search across titles & cast",
-        "Custom user playlists & watchlist persistence",
-        "Responsive cinematic UI with dark/light viewing modes",
-      ],
-      liveUrl: "https://movie-library-flame.vercel.app/",
-      githubUrl: "https://github.com/sameer0288/movie-library",
-      featured: true,
-      codeSnippet: {
-        language: "javascript",
-        caption: "TMDB Dynamic Query Service & Debounced Ingestion",
-        code: `// Movie Library - TMDB Dynamic Search & Pagination
-export async function searchMovies(query, page = 1) {
-  const url = \`https://api.themoviedb.org/3/search/movie?api_key=\${TMDB_KEY}&query=\${encodeURIComponent(query)}&page=\${page}\`;
-  const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-  const data = await res.json();
-  return {
-    results: data.results.map(formatMovieCard),
-    totalPages: data.total_pages,
-    totalResults: data.total_results
-  };
-}`,
-      },
-    },
-    {
-      id: "kuanta-ai",
-      title: "Kuanta AI",
-      tagline: "Every startup has a signal — deal scouting indexing 3M+ records into Milvus",
-      category: "AI & GenAI",
-      description: "Built a Python/FastAPI backend service that scrapes and vectorizes 3M+ startup and investor records into Milvus, powering an LLM-driven deal-scouting model.",
-      longDescription: "At Kuanta, Sameer engineered core AI infrastructure for startup and investor discovery. He designed resilient data pipelines to normalize unstructured web data, generated embeddings, and performed high-dimensional vector search using Milvus, connected to responsive React/TypeScript interfaces.",
-      role: "Software Engineer — Full Stack & AI Systems",
-      verifiedStatus: "Professional Contribution",
-      imageUrl: "/images/projects/kuanta.png",
-      accentColor: "#f97316",
-      tags: ["Python", "FastAPI", "Milvus (Vector DB)", "Vector Embeddings", "React", "TypeScript", "Data Pipelines"],
-      metrics: [
-        "3M+ startup & investor records vectorized into Milvus",
-        "High-throughput semantic similarity retrieval via Milvus",
-        "Automated normalization pipelines for high-dimensional data",
-        "Sub-second vector query latency in production",
-      ],
-      liveUrl: "https://kuanta.ai/",
-      featured: true,
-      codeSnippet: {
-        language: "python",
-        caption: "FastAPI & Milvus High-Dimensional Vector Search",
-        code: `# Kuanta AI - Vector ingestion & similarity search
-@app.post("/api/v1/deal-scout/search")
-async def semantic_search(query: QuerySchema):
-    embedding = await embedding_service.embed(query.text)
-    search_params = {"metric_type": "COSINE", "params": {"nprobe": 16}}
-    results = milvus_collection.search(
-        data=[embedding], anns_field="vector", param=search_params, limit=query.top_k
-    )
-    return format_ranked_startups(results)`,
-      },
     },
   ] as Project[],
+
+  moreProjects: [
+    { title: "SmartOps", what: "Internal operations and task accountability system", stack: "MERN", githubUrl: "https://github.com/sameer0288/smart-ops" },
+    { title: "Form Builder", what: "Dynamic form builder", stack: "MERN, TypeScript", liveUrl: "https://easyformbuilder.netlify.app/", githubUrl: "https://github.com/sameer0288/form-builder" },
+    { title: "Bus Ticket Booking", what: "Search and book bus tickets", stack: "React, Node.js", liveUrl: "https://mybus-app.netlify.app/", githubUrl: "https://github.com/sameer0288/ticket-booking-app-frontend" },
+    { title: "Weather Monitoring", what: "Real-time data processing with rollups and aggregates", stack: "Node.js", githubUrl: "https://github.com/sameer0288/weather-monitoring-system" },
+    { title: "Rule Engine", what: "Build, combine and evaluate rules against user data", stack: "JavaScript", githubUrl: "https://github.com/sameer0288/rule-engine" },
+    { title: "Spam Email Detection", what: "ML classifier for spam email", stack: "Python, ML", githubUrl: "https://github.com/sameer0288/AI-Based-Spam-Email-Detection-System" },
+    { title: "Microsoft FRT Project", what: "Final project of the Microsoft Future Ready Talent internship", stack: "Web", liveUrl: "https://sameer0288.github.io/Future-ready-talent-final-project/", githubUrl: "https://github.com/sameer0288/Future-ready-talent-final-project" },
+    { title: "Movie Library", what: "Movie discovery on the TMDB API", stack: "React, Node.js", githubUrl: "https://github.com/sameer0288/movie-library" },
+  ] as MoreProject[],
 
   experience: [
     {
       id: "techdome",
+      chapter: "04",
       company: "Techdome",
-      role: "Software Development Engineer – 1 (SDE-1)",
-      period: "JUN 2026 — PRESENT",
+      role: "Software Development Engineer 1 (SDE-1)",
+      period: "Jun 2026 — Present",
       location: "Indore, India",
-      type: "Full-Time",
-      summary: "Developing and maintaining critical backend services and high-traffic modules for an enterprise Electronic Medical Records (EMR) platform at Techdome.",
+      headline: "Healthcare EMR backend, performance, and an AI proposal flow.",
       bullets: [
-        "Develop and maintain backend features for an enterprise EMR platform using Node.js/Python and PostgreSQL, including subscription and billing modules and usage-based access control.",
-        "Optimize data access on large production datasets by re-working queries and indexing strategy, reducing page load and API response times for high-traffic EMR modules.",
-        "Collaborate within an Agile cross-functional team – product, QA, and DevOps – participating in code reviews to enforce coding standards and catch issues early.",
+        "Build and maintain backend features for a healthcare EMR platform in Node.js, Python and PostgreSQL, including the subscription and billing module and usage-based access control.",
+        "Built an AI-based proposal generation flow that turns client RFPs into structured project proposals, replacing manual drafting and supporting business growth.",
+        "Improved EMR performance by rewriting heavy SQL queries, adding targeted indexes and introducing Redis caching, cutting API and page-load latency.",
       ],
-      technologies: ["Node.js", "Python", "PostgreSQL", "EMR Systems", "Query Optimization", "Agile/Scrum"],
+      stack: ["Node.js", "Python", "PostgreSQL", "Redis", "LLMs"],
     },
     {
       id: "kuanta",
+      chapter: "03",
       company: "Kuanta",
-      role: "Software Engineer — Full Stack & AI Systems",
-      period: "DEC 2025 — JUN 2026",
+      companyUrl: "https://kuanta.ai/",
+      role: "Software Engineer, Full Stack & AI Systems",
+      period: "Dec 2025 — Jun 2026",
       location: "Remote",
-      type: "Full-Time",
-      summary: "Built data ingestion pipelines and vector search architecture for an LLM-driven startup discovery and deal-scouting system.",
+      headline: "AI deal scouting over 10M+ startup records.",
       bullets: [
-        "Built a Python/FastAPI backend service that scrapes and vectorizes 3M+ startup and investor records into Milvus, powering an LLM-driven deal-scouting model for startup discovery.",
-        "Designed REST APIs and data pipelines to structure, clean, and normalize the scraped dataset, handling data consistency and performance bottlenecks at scale.",
-        "Connected AI search services to React and TypeScript customer-facing web interfaces.",
+        "Scraped, cleaned and vectorized 10M+ startup and investor records into Milvus through a Python/FastAPI service with Pydantic schemas and normalization pipelines.",
+        "Helped build RAG-based deal scouting: similarity search for comparable startups, competitor finding and AI pitch deck evaluation, benchmarked against millions of startups.",
+        "Designed REST APIs and connected AI search to the React/TypeScript front end and multi-LLM workflows across Claude, Gemini and Perplexity Sonar.",
       ],
-      technologies: ["Python", "FastAPI", "Milvus", "Vector Embeddings", "LLMs", "React", "TypeScript"],
+      stack: ["Python", "FastAPI", "Milvus", "RAG", "React", "TypeScript"],
     },
     {
       id: "tcs",
+      chapter: "02",
       company: "Tata Consultancy Services (TCS)",
-      role: "Assistant System Engineer — Full Stack Development & Production Support",
-      period: "OCT 2024 — DEC 2025",
+      role: "Assistant System Engineer, Full Stack & Production Support",
+      period: "Oct 2024 — Dec 2025",
       location: "Mumbai, India",
-      type: "Full-Time",
-      summary: "Contributed to India's largest enterprise banking platform, SBI YONO 2.0, with a focus on UI reliability, backend integration, and database performance.",
+      headline: "SBI YONO 2.0, a banking platform with 2M+ daily active users.",
       bullets: [
-        "Worked on the SBI YONO 2.0 banking platform, including UI-side debugging and integration with backend microservices.",
-        "Executed PostgreSQL query optimizations resulting in ~30% latency reduction across critical banking transaction paths.",
-        "Conducted production incident diagnosis, telemetry monitoring with Grafana, and root-cause analysis in high-compliance environments.",
+        "Supported backend services and React modules on SBI YONO 2.0 and debugged UI-to-microservice integration issues.",
+        "Cut PostgreSQL query latency by ~30% through query tuning; resolved production incidents using root-cause analysis and Grafana monitoring.",
       ],
-      technologies: ["React", "Microservices", "PostgreSQL", "Query Tuning (~30% latency cut)", "Grafana", "Production Incident RCA"],
+      stack: ["React", "Microservices", "PostgreSQL", "Grafana"],
     },
     {
       id: "markoknow",
+      chapter: "01",
       company: "Markoknow",
-      role: "Full Stack Developer",
-      period: "JAN 2023 — SEP 2024",
+      role: "MERN Stack Intern",
+      period: "Jan 2023 — May 2023",
       location: "Remote",
-      type: "Full-Time",
-      summary: "Engineered scalable backend services and caching layers for a commercial SaaS product. Awarded the Silver Belt Badge for outstanding MERN stack performance.",
+      headline: "Where it started: Node.js APIs and Redis caching.",
       bullets: [
-        "Built backend services and REST APIs for a SaaS platform using Node.js and Redis.",
-        "Achieved a ~60% reduction in response times through multi-tiered Redis caching and route optimization.",
-        "Earned the Silver Belt Badge as Full Stack Developer Intern (MERN) with Certificate ID #110080 and official Letter of Recommendation (LOR).",
+        "Built Node.js/Express APIs with Redis caching for a SaaS platform, cutting response times by ~60%.",
+        "Earned the Silver Belt badge and a letter of recommendation (certificate ID 110080).",
       ],
-      technologies: ["Node.js", "Express", "Redis", "REST APIs", "MERN Stack", "Performance Optimization (~60% speedup)"],
+      stack: ["Node.js", "Express", "Redis", "MongoDB"],
       certificateUrl: "https://drive.google.com/file/d/1XbJS6dSRiW62hg5Lz29BGc-0ojNn38PR/view?usp=sharing",
-      certificateTitle: "Certificate of Completion & Letter of Recommendation (LOR)",
       certificateId: "110080",
       certificateBadge: "Silver Belt Badge",
-      certificateImage: "/images/certifications/markoknow-certificate.png",
     },
   ] as ExperienceItem[],
 
   skills: [
-    {
-      title: "Core Languages",
-      iconName: "Code2",
-      description: "Strong algorithmic foundations, type safety, and multi-paradigm programming.",
-      skills: [
-        { name: "TypeScript", highlight: true },
-        { name: "JavaScript", highlight: true },
-        { name: "Python", highlight: true },
-        { name: "Java" },
-        { name: "SQL", highlight: true },
-        { name: "C++" },
-      ],
-    },
-    {
-      title: "Frontend Engineering",
-      iconName: "Layout",
-      description: "Modern component architectures, design systems, and responsive performance.",
-      skills: [
-        { name: "React.js", highlight: true },
-        { name: "Next.js (App Router)", highlight: true },
-        { name: "Tailwind CSS", highlight: true },
-        { name: "Redux / Zustand" },
-        { name: "HTML5 / Modern CSS" },
-        { name: "Micro-frontends" },
-      ],
-    },
-    {
-      title: "Backend & Distributed Systems",
-      iconName: "Server",
-      description: "Resilient REST APIs, microservices, asynchronous jobs, and real-time streams.",
-      skills: [
-        { name: "Node.js", highlight: true },
-        { name: "Express.js", highlight: true },
-        { name: "FastAPI", highlight: true },
-        { name: "REST APIs" },
-        { name: "Microservices", highlight: true },
-        { name: "WebSockets" },
-      ],
-    },
-    {
-      title: "Databases & Storage",
-      iconName: "Database",
-      description: "Relational modeling, document stores, in-memory caching, and vector indexing.",
-      skills: [
-        { name: "PostgreSQL", highlight: true },
-        { name: "MongoDB", highlight: true },
-        { name: "Redis (Caching)", highlight: true },
-        { name: "Milvus (Vector DB)", highlight: true },
-        { name: "MySQL" },
-        { name: "Query Optimization" },
-      ],
-    },
-    {
-      title: "Generative AI & LLM Systems",
-      iconName: "Sparkles",
-      description: "Practical applied AI, vector search, embeddings, and structured outputs.",
-      skills: [
-        { name: "LLM Integration", highlight: true },
-        { name: "RAG Pipelines", highlight: true },
-        { name: "Vector Embeddings", highlight: true },
-        { name: "Milvus Vector DB", highlight: true },
-        { name: "Semantic Retrieval" },
-        { name: "Prompt Engineering" },
-      ],
-    },
-    {
-      title: "Cloud, DevOps & Observability",
-      iconName: "Cloud",
-      description: "Containerization, telemetry, automated pipelines, and cloud services.",
-      skills: [
-        { name: "AWS", highlight: true },
-        { name: "Docker", highlight: true },
-        { name: "CI/CD (GitHub Actions)", highlight: true },
-        { name: "Git / GitHub" },
-        { name: "Grafana Monitoring" },
-        { name: "Linux / Shell" },
-      ],
-    },
-  ] as SkillCategory[],
+    { title: "Frontend", skills: ["React.js", "Next.js (App Router)", "TypeScript", "JavaScript", "Redux", "Zustand", "Tailwind CSS"] },
+    { title: "Backend", skills: ["Node.js", "Express.js", "Python", "FastAPI", "REST APIs", "Microservices", "WebSockets"] },
+    { title: "C# & .NET", skills: ["C#", "ASP.NET Core", ".NET", "EF Core", "SQL Server"] },
+    { title: "Data", skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Milvus", "Web scraping", "ETL pipelines"] },
+    { title: "GenAI", skills: ["LLM integration", "RAG", "Embeddings", "Vector & similarity search", "Prompt engineering", "AI workflow automation"] },
+    { title: "Cloud & Delivery", skills: ["AWS", "Azure", "Docker", "GitHub Actions", "Linux", "Grafana"] },
+  ] as SkillGroup[],
 
   education: [
     {
-      institution: "Rajasthan Technical University",
-      degree: "B.Tech — Computer Science (Artificial Intelligence)",
+      institution: "Anand International College of Engineering (RTU), Jaipur",
+      degree: "B.Tech, Computer Science (Artificial Intelligence)",
       period: "2020 — 2024",
-      grade: "CGPA: 8.95 / 10",
-      honors: "First Class with Distinction",
+      grade: "CGPA 8.95 / 10",
     },
     {
       institution: "Senior Secondary (Class XII), RBSE",
-      degree: "Higher Secondary — Science & Mathematics",
-      period: "Completed",
-      grade: "93% Overall",
-      honors: "Physics: 99/100, Mathematics: 96/100",
+      degree: "PCM",
+      period: "2019",
+      grade: "93% · Physics 99/100, Mathematics 96/100",
     },
-  ] as EducationItem[],
+  ],
 
   certifications: [
-    {
-      title: "Full Stack Developer Intern (MERN) — Silver Belt Badge",
-      issuer: "Markoknow",
-      year: "2023",
-      certificateId: "110080",
-      certificateUrl: "https://drive.google.com/file/d/1XbJS6dSRiW62hg5Lz29BGc-0ojNn38PR/view?usp=sharing",
-      certificateImage: "/images/certifications/markoknow-certificate.png",
-      badge: "Silver Belt Badge",
-    },
-    { title: "Microsoft Azure Certified", issuer: "Microsoft" },
-    { title: "Google Cloud Facilitator Program", issuer: "Google Cloud Platform" },
-    { title: "Python for Everybody", issuer: "University of Michigan (Coursera)" },
-    { title: "Java & JavaScript Training", issuer: "IIT Bombay" },
+    { title: "MERN Stack Internship, Silver Belt Badge", issuer: "Markoknow", certificateId: "110080", url: "https://drive.google.com/file/d/1XbJS6dSRiW62hg5Lz29BGc-0ojNn38PR/view?usp=sharing" },
+    { title: "Programming for Everybody (Python)", issuer: "University of Michigan", url: "https://www.coursera.org/account/accomplishments/records/RKQVPMKFNVTW" },
+    { title: "Google Cloud Essentials", issuer: "Google Cloud Skills Boost", url: "https://www.cloudskillsboost.google/public_profiles/89c80102-34a8-43b2-9c60-7ffddc8f1767" },
+    { title: "Azure Fundamentals Cloud Skills Challenge", issuer: "Microsoft", url: "https://drive.google.com/file/d/1BOiN2u_RFH-Yn_edHeGRcKmD7mU037c3/view" },
+    { title: "Java Training", issuer: "Spoken Tutorial, IIT Bombay", url: "https://drive.google.com/file/d/1Q7ZyAx_5c5q5MvMIQGyy1CoqAnA1nU6f/view" },
+    { title: "Node.js Summer Internship", issuer: "Celebal Technologies", url: "https://drive.google.com/file/d/1K0YKH6giywvr4-U3jANCbX6Z39f2LlQ9/view" },
   ] as CertificationItem[],
 
   achievements: [
-    "Awarded Silver Belt Badge & Letter of Recommendation (Certificate ID: 110080) at Markoknow.",
-    "250+ DSA problems solved across LeetCode, HackerRank, and GeeksforGeeks.",
-    "80+ public GitHub repositories demonstrating full-stack, AI, and systems engineering.",
-    "Engineered vector retrieval pipeline processing 3M+ records in Milvus at Kuanta.",
-    "Achieved ~30% latency reduction in critical PostgreSQL queries on SBI YONO 2.0 at TCS.",
-    "Engineered ~60% API latency cut at Markoknow via Redis caching architectures.",
+    "Runner-up, iNeuron Hackathon, for a GenAI app that turns images into blog posts",
+    "Microsoft Future Ready Talent intern",
+    "Flipkart GRiD 5.0, Software Development track",
+    "Recommended for Officer Entry by SSB, Indian Army (TES-44, 2021)",
+    "250+ DSA problems solved · 95+ public GitHub repositories",
   ],
 };

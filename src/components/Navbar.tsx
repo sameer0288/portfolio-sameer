@@ -1,123 +1,68 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { ThemeToggle } from "./ThemeToggle";
-import { useResumeModal } from "@/context/ResumeModalContext";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { useState } from "react";
+import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { SocialLinks } from "./SocialLinks";
 
-const NAV_ITEMS = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+const LINKS = [
+  { href: "#work", label: "Work" },
+  { href: "#chapters", label: "Chapters" },
+  { href: "#skills", label: "Skills" },
+  { href: "#about", label: "About" },
+  { href: "#resume", label: "Résumé" },
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const { openResume } = useResumeModal();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      // Section spy
-      const sections = ["home", "projects", "experience", "skills", "contact"];
-      const scrollPos = window.scrollY + 120;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+  const [open, setOpen] = useState(false);
   return (
-    <header
-      className={`sticky top-0 z-40 transition-all duration-300 border-b ${
-        scrolled
-          ? "bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-xl border-[var(--border)] shadow-lg shadow-black/5"
-          : "bg-transparent border-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand */}
-        <Link
-          href="#home"
-          className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg p-1"
-          aria-label="Sameer Ali - Home"
-        >
-          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[var(--border-strong)] overflow-hidden shadow-sm group-hover:scale-105 transition-transform bg-[var(--panel)] flex-shrink-0">
-            <img
-              src="/images/sameer.jpg"
-              alt="Sameer Ali"
-              className="w-full h-full object-cover object-top"
-            />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[var(--bg)]" />
-          </div>
-          <div>
-            <div className="font-bold tracking-wider text-xs sm:text-base text-[var(--text)] flex items-center gap-1.5">
-              SAMEER ALI
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            </div>
-            <div className="hidden min-[380px]:block text-[10px] sm:text-[11px] text-[var(--text-muted)] font-mono tracking-wider">
-              Software Engineer
-            </div>
-          </div>
-        </Link>
+    <header className="sticky top-0 z-40 border-b border-[var(--line-strong)] bg-[var(--paper)]/95 backdrop-blur">
+      <div className="wrap flex h-[72px] items-center justify-between gap-4">
+        <a href="#top" className="font-display text-lg font-extrabold uppercase tracking-tight sm:text-xl">
+          Sameer Ali
+        </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1.5" aria-label="Main Navigation">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.href.slice(1);
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`nav-link ${isActive ? "nav-link-active" : ""}`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+        <nav aria-label="Sections" className="hidden items-center gap-7 lg:flex">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="text-[13px] font-medium uppercase tracking-[0.14em] hover:text-[var(--red)]">
+              {l.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
-
-          {/* Quick Resume & LOR button */}
+        <div className="flex items-center gap-2">
+          <SocialLinks className="hidden sm:flex" />
+          <a href={`mailto:${PORTFOLIO_DATA.personal.email}?subject=Let's%20talk`} className="btn-red hidden px-4 py-2.5 md:inline-flex">
+            Hire me
+          </a>
           <button
             type="button"
-            onClick={() => openResume("resume")}
-            className="btn-secondary !rounded-lg px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs font-mono"
-            title="Open Résumé & Credentials"
+            className="icon-btn lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
           >
-            <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
-            <span className="hidden sm:inline">Résumé</span>
+            <span className="font-mono text-xs">{open ? "✕" : "☰"}</span>
           </button>
-
-          <a
-            href="#contact"
-            className="btn-primary hidden sm:inline-flex px-4 py-2 text-xs"
-          >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
         </div>
       </div>
+
+      {/* Icons stay one tap away on phones too */}
+      <div className="wrap flex justify-end pb-3 sm:hidden">
+        <SocialLinks />
+      </div>
+
+      {open && (
+        <nav id="mobile-nav" aria-label="Sections" className="border-t border-[var(--line)] lg:hidden">
+          <div className="wrap flex flex-col py-2">
+            {LINKS.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-[var(--line)] py-3 font-display text-lg font-bold uppercase last:border-0">
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

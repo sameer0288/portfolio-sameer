@@ -63,6 +63,7 @@ export async function POST(req: NextRequest) {
         model: result.model,
         note: result.note,
         sources: result.sources ?? [],
+        followUps: result.followUps ?? [],
       },
       {
         status: 200,

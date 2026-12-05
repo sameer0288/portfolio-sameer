@@ -1,21 +1,22 @@
-import React from "react";
 import { Hero } from "@/components/Hero";
-import { StatsSection } from "@/components/StatsSection";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { ExperienceTimeline } from "@/components/ExperienceTimeline";
-import { SkillsGrid } from "@/components/SkillsGrid";
-import { EducationAchievements } from "@/components/EducationAchievements";
+import { RecordStrip } from "@/components/RecordStrip";
+import { WorkSection } from "@/components/WorkSection";
+import { Chapters } from "@/components/Chapters";
+import { SkillsSection } from "@/components/SkillsSection";
+import { AboutSection } from "@/components/AboutSection";
+import { ResumeSection } from "@/components/ResumeSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <StatsSection />
-      <ProjectGrid />
-      <ExperienceTimeline />
-      <SkillsGrid />
-      <EducationAchievements />
+      <RecordStrip />
+      <WorkSection />
+      <Chapters />
+      <SkillsSection />
+      <AboutSection />
+      <ResumeSection />
       <ContactSection />
     </>
   );

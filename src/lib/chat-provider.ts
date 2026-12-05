@@ -12,6 +12,7 @@ export interface ChatProviderResult {
   model: string;
   note?: string;
   sources?: string[];
+  followUps?: string[];
 }
 
 export interface ChatProvider {
@@ -19,110 +20,78 @@ export interface ChatProvider {
   sendMessage(messages: ChatMessage[]): Promise<ChatProviderResult>;
 }
 
-const LLM_TIMEOUT_MS = 4500;
+const LLM_TIMEOUT_MS = 8000;
 
 /**
- * Retrieval-first chat provider.
+ * Retrieve, then generate.
  *
- * Portfolio questions are answered from the local RAG index immediately.
- * An optional LLM call runs only for medium-confidence questions when an
- * OpenRouter key exists, and it is bounded to a short timeout so the UI
- * never sits on a slow model.
+ * Every question first goes through local BM25 retrieval. With an OpenRouter key,
+ * the top passages are handed to the model as the only allowed context; if the
+ * model is slow, fails, or there is no key, the retrieved passages are returned
+ * directly. Off-topic questions never reach the model.
  */
 export class OpenRouterProvider implements ChatProvider {
   name = "openrouter";
-  private apiKey: string;
-  private model: string;
-
-  constructor() {
-    this.apiKey = process.env.OPENROUTER_API_KEY || "";
-    this.model = process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
-  }
+  private apiKey = process.env.OPENROUTER_API_KEY?.trim() || "";
+  private model = process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
 
   isConfigured(): boolean {
-    return Boolean(this.apiKey && this.apiKey.trim().length > 0);
+    return this.apiKey.length > 0 && !this.apiKey.startsWith("your_");
   }
 
   async sendMessage(messages: ChatMessage[]): Promise<ChatProviderResult> {
-    const lastUserMessage = messages.filter((message) => message.role === "user").pop()?.content || "";
-    const local = answerQuestion(lastUserMessage);
-    const localResult: ChatProviderResult = {
-      content: local.content,
+    const lastUserMessage = messages.filter((m) => m.role === "user").pop()?.content || "";
+    const retrieved = answerQuestion(lastUserMessage);
+    const sourceNote = retrieved.sources.length ? `Sources: ${retrieved.sources.join(" · ")}` : undefined;
+
+    const local: ChatProviderResult = {
+      content: retrieved.content,
       isFallback: !this.isConfigured(),
       provider: this.isConfigured() ? "portfolio-rag" : "deterministic-kb",
-      model: "portfolio-rag-v1",
-      sources: local.sources,
-      note: local.sources.length
-        ? `Answered from ${local.sources.join(" · ")}`
-        : "Answered from the verified portfolio index",
+      model: "bm25-rag-v2",
+      sources: retrieved.sources,
+      followUps: retrieved.followUps,
+      note: sourceNote,
     };
 
-    const shouldTryModel = this.isConfigured() && local.confidence === "medium";
-    if (!shouldTryModel) {
-      return localResult;
-    }
+    if (!this.isConfigured() || retrieved.confidence === "low") return local;
 
     try {
-      const reply = await this.completeWithContext(messages, lastUserMessage);
-      if (!reply) return localResult;
-      return {
-        content: reply,
-        isFallback: false,
-        provider: "openrouter",
-        model: this.model,
-        sources: local.sources,
-        note: local.sources.length
-          ? `Drafted from ${local.sources.join(" · ")}`
-          : "Drafted from retrieved portfolio passages",
-      };
+      const reply = await this.generate(messages, buildGroundingContext(retrieved));
+      if (!reply) return local;
+      return { ...local, content: reply, isFallback: false, provider: "openrouter", model: this.model };
     } catch {
-      return {
-        ...localResult,
-        note: "Model was slow or unavailable. Answered from the portfolio index instead.",
-      };
+      return local;
     }
   }
 
-  private async completeWithContext(messages: ChatMessage[], lastUserMessage: string): Promise<string | null> {
-    const history = messages.slice(-4).map((message) => ({
-      role: message.role,
-      content: message.content.slice(0, 500),
-    }));
-
-    const payload = {
-      model: this.model,
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        {
-          role: "system",
-          content: `Retrieved passages:\n\n${buildGroundingContext(lastUserMessage)}`,
-        },
-        ...history,
-      ],
-      max_tokens: 420,
-      temperature: 0.1,
-    };
-
+  private async generate(messages: ChatMessage[], context: string): Promise<string | null> {
+    const history = messages.slice(-6).map((m) => ({ role: m.role, content: m.content.slice(0, 600) }));
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
-
     try {
       const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey.trim()}`,
-          "HTTP-Referer": "https://sameerali.dev",
+          Authorization: `Bearer ${this.apiKey}`,
           "X-Title": "Sameer Ali Portfolio",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          model: this.model,
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            { role: "system", content: `Retrieved passages:\n\n${context}` },
+            ...history,
+          ],
+          max_tokens: 450,
+          temperature: 0.2,
+        }),
         signal: controller.signal,
       });
-
       if (!response.ok) return null;
       const data = await response.json();
-      const reply = data?.choices?.[0]?.message?.content?.trim();
-      return reply || null;
+      return data?.choices?.[0]?.message?.content?.trim() || null;
     } finally {
       clearTimeout(timeoutId);
     }
