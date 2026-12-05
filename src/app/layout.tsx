@@ -7,6 +7,7 @@ import { ChatAssistant } from "@/components/ChatAssistant";
 import { ResumeModal } from "@/components/ResumeModal";
 import { ResumeModalProvider } from "@/context/ResumeModalContext";
 import { SEO, SITE_URL, personJsonLd } from "@/lib/site";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 
 const display = Archivo({ subsets: ["latin"], weight: ["600", "700", "800", "900"], variable: "--font-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -46,8 +47,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    // suppressHydrationWarning: the inline script adds the "js" class before React hydrates.
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Flags that JS runs before first paint, so scroll-reveal styles never hide content without JS. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen font-sans">
+        <RevealObserver />
         <script
           type="application/ld+json"
           // Static, trusted data; "<" is escaped so it can never close the script tag.

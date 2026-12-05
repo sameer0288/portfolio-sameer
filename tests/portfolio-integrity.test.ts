@@ -33,8 +33,14 @@ test("Every project index is unique and every link is https", () => {
   for (const u of urls) assert.ok(u.startsWith("https://"), u);
 });
 
-test("Experience reflects the four verified roles, latest first", () => {
-  assert.deepEqual(PORTFOLIO_DATA.experience.map((e) => e.id), ["techdome", "kuanta", "tcs", "markoknow"]);
+test("Experience reflects the verified roles, latest first, with MPRAR as current freelance", () => {
+  assert.deepEqual(PORTFOLIO_DATA.experience.map((e) => e.id), ["techdome", "mprar", "kuanta", "tcs", "markoknow"]);
+  const mprar = PORTFOLIO_DATA.experience.find((e) => e.id === "mprar");
+  assert.equal(mprar?.period, "Feb 2026 — Present");
+  assert.equal(mprar?.freelance, true);
+  assert.equal(mprar?.current, true);
+  assert.equal(PORTFOLIO_DATA.projects[0].id, "mprar-crm", "MPRAR leads the project list");
+  assert.equal(PORTFOLIO_DATA.projects[0].current, true);
 });
 
 test("Résumé PDFs exist on disk", () => {

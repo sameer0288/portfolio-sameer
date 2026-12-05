@@ -128,6 +128,48 @@
   text-underline-offset: 3px;
 }
 
+/* ---------- motion ---------- */
+/* Scroll reveal: only hidden once JS has added html.js, so content never disappears without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Waving hand in the greeting: a few waves, then rest, repeating slowly */
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.wave {
+  animation: wave 2.6s ease-in-out infinite;
+}
+
+/* Stack marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
 /* Netlify can inject a "Powered by Netlify" badge (bottom-right, fixed). Keep the chat clear of it. */
 body:has(#nl-badge-frame) .chat-launcher {
   bottom: 76px;
@@ -146,6 +188,10 @@ body:has(#nl-badge-frame) .chat-launcher {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-track,
+  .wave {
+    animation: none;
   }
   *,
   *::before,

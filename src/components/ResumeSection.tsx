@@ -11,7 +11,7 @@ export function ResumeSection() {
   return (
     <section id="resume" aria-labelledby="resume-title" className="section">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr]">
-        <div>
+        <div data-reveal="">
           <p className="kicker">Résumé</p>
           <h2 id="resume-title" className="display mt-5 text-5xl sm:text-7xl">One page. Every number checks out.</h2>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-[var(--ink-2)]">

@@ -40,7 +40,7 @@ export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section bg-[var(--ink)] text-[var(--paper)]">
       <div className="wrap grid gap-14 lg:grid-cols-2">
-        <div>
+        <div data-reveal="">
           <p className="kicker text-white/70">Contact</p>
           <h2 id="contact-title" className="display mt-5 text-6xl text-white sm:text-8xl">
             Let&apos;s build <span className="text-[var(--red)]">something.</span>

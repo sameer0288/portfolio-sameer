@@ -15,7 +15,7 @@ export function WorkSection() {
   return (
     <section id="work" aria-labelledby="work-title" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="">
           <div>
             <p className="kicker">Selected work</p>
             <h2 id="work-title" className="display mt-5 text-5xl sm:text-7xl">Proof of work.</h2>
@@ -27,24 +27,35 @@ export function WorkSection() {
 
         <ol className="border-t border-[var(--line-strong)]">
           {projects.map((p) => (
-            <li key={p.id} className="group grid gap-4 border-b border-[var(--line-strong)] py-12 lg:grid-cols-[80px_1fr] lg:gap-10">
+            <li key={p.id} data-reveal="" className="group grid gap-4 border-b border-[var(--line-strong)] py-12 lg:grid-cols-[80px_1fr] lg:gap-10">
               <span className="font-mono text-sm text-[var(--red)]">{p.index}</span>
 
               <div className="min-w-0">
                 <p className="label">{p.kind}</p>
-                <h3 className="display mt-3 text-4xl sm:text-5xl">{p.title}</h3>
+                <h3 className="display mt-3 text-4xl sm:text-5xl">
+                  {p.title}
+                  {p.current && (
+                  <span className="ml-3 inline-flex translate-y-[-0.35em] items-center gap-1.5 bg-[var(--red)] px-2 py-1 align-middle font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white">
+                    <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full animate-ping bg-white opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 bg-white" />
+                    </span>
+                    Current
+                  </span>
+                  )}
+                </h3>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--ink-2)]">{p.summary}</p>
 
                 {p.imageUrl && (
                   // Natural aspect ratio (h-auto): the whole screenshot shows on every screen size, nothing cropped.
-                  <div className="mt-8 max-w-3xl border border-[var(--line-strong)] bg-white">
+                  <div className="mt-8 max-w-3xl overflow-hidden border border-[var(--line-strong)] bg-white">
                     <Image
                       src={p.imageUrl}
                       alt={`${p.title} screenshot`}
                       width={1024}
                       height={500}
                       sizes="(min-width: 1024px) 768px, 100vw"
-                      className="block h-auto w-full grayscale transition duration-500 group-hover:grayscale-0"
+                      className="block h-auto w-full grayscale transition duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
                     />
                   </div>
                 )}

@@ -41,7 +41,7 @@ export function personJsonLd() {
       "Full stack development", "React", "Next.js", "TypeScript", "Node.js", "Python", "FastAPI", "C#", ".NET",
       "PostgreSQL", "Redis", "Retrieval-augmented generation", "Large language models", "Vector search", "Milvus",
     ],
-    sameAs: [P.github, P.linkedin],
+    sameAs: [P.github, P.linkedin, P.x],
   };
   return {
     "@context": "https://schema.org",

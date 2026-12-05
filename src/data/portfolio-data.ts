@@ -10,6 +10,8 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   imageUrl?: string;
+  /** Ongoing work, shown with a live badge. */
+  current?: boolean;
 }
 
 export interface MoreProject {
@@ -34,6 +36,8 @@ export interface ExperienceItem {
   certificateUrl?: string;
   certificateId?: string;
   certificateBadge?: string;
+  current?: boolean;
+  freelance?: boolean;
 }
 
 export interface SkillGroup {
@@ -59,14 +63,21 @@ export const PORTFOLIO_DATA = {
     phone: "+91 8306690288",
     github: "https://github.com/sameer0288",
     linkedin: "https://www.linkedin.com/in/sameer0288/",
+    x: "https://x.com/sameerxdev",
     portfolio: "https://sameerxdev.netlify.app/",
     // Google Drive is the single source of truth for the résumé: update the Drive file and the site follows.
     resumeUrl: `https://drive.google.com/uc?export=download&id=${RESUME_DRIVE_ID}`,
     resumeDriveView: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/view?usp=sharing`,
     resumeDrivePreview: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/preview`,
     avatarUrl: "/images/sameer.jpg",
+    freelance: {
+      client: "MPRAR",
+      clientUrl: "https://mprar.com/",
+      since: "Feb 2026",
+      what: "Workforce SaaS for UK companies: Central admin portal and Pulse employee app",
+    },
     status: {
-      now: "SDE-1 at Techdome, healthcare EMR + AI automation",
+      now: "SDE-1 at Techdome + freelance for MPRAR, a UK workforce SaaS",
       last: "Kuanta, AI deal scouting over 10M+ startup records",
       base: "India · open to relocate",
       looking: "Full-time product and startup teams: full-stack, backend, GenAI",
@@ -79,13 +90,31 @@ export const PORTFOLIO_DATA = {
     { value: "~30%", label: "PostgreSQL query latency cut on banking workflows" },
     { value: "~60%", label: "API response time cut with Redis caching" },
     { value: "1,000+", label: "local business users on GrowZa, my live SaaS CRM" },
-    { value: "28", label: "companies on MPRAR, the workforce SaaS I built for a UK client" },
+    { value: "28", label: "companies on MPRAR, the workforce SaaS I'm building for a UK client" },
   ],
 
   projects: [
     {
-      id: "kuanta-ai",
+      id: "mprar-crm",
       index: "01",
+      title: "MPRAR — Central & Pulse",
+      kind: "Workforce SaaS · UK client · freelance since Feb 2026",
+      current: true,
+      summary:
+        "A workforce management platform for UK companies. Central is the admin portal; Pulse is the employee app for shifts, HR and leave.",
+      built: [
+        "Clock-in/out with shift verification, timesheets, HR records, training and leave approvals",
+        "Role-based access across companies, multi-company subscription billing",
+        "PostgreSQL schema and transactions for audited attendance data",
+      ],
+      impact: "1,000+ users across 28 companies (17 paying), helping the client scale and grow revenue",
+      stack: ["React", "Node.js", "PostgreSQL", "REST APIs", "RBAC"],
+      liveUrl: "https://mprar.com/",
+      imageUrl: "/images/projects/mprar-home.png",
+    },
+    {
+      id: "kuanta-ai",
+      index: "02",
       title: "Kuanta AI",
       kind: "AI deal scouting · professional work",
       summary:
@@ -100,23 +129,6 @@ export const PORTFOLIO_DATA = {
       stack: ["Python", "FastAPI", "Milvus", "Embeddings", "RAG", "React", "TypeScript"],
       liveUrl: "https://kuanta.ai/",
       imageUrl: "/images/projects/kuanta.png",
-    },
-    {
-      id: "mprar-crm",
-      index: "02",
-      title: "MPRAR — Central & Pulse",
-      kind: "Workforce SaaS · UK client, freelance",
-      summary:
-        "A workforce management platform for UK companies. Central is the admin portal; Pulse is the employee app for shifts, HR and leave.",
-      built: [
-        "Clock-in/out with shift verification, timesheets, HR records, training and leave approvals",
-        "Role-based access across companies, multi-company subscription billing",
-        "PostgreSQL schema and transactions for audited attendance data",
-      ],
-      impact: "1,000+ users across 28 companies (17 paying); helped the client scale and grow revenue",
-      stack: ["React", "Node.js", "PostgreSQL", "REST APIs", "RBAC"],
-      liveUrl: "https://mprar.com/",
-      imageUrl: "/images/projects/mprar-home.png",
     },
     {
       id: "growza",
@@ -206,7 +218,8 @@ export const PORTFOLIO_DATA = {
   experience: [
     {
       id: "techdome",
-      chapter: "04",
+      chapter: "05",
+      current: true,
       company: "Techdome",
       role: "Software Development Engineer 1 (SDE-1)",
       period: "Jun 2026 — Present",
@@ -218,6 +231,24 @@ export const PORTFOLIO_DATA = {
         "Improved EMR performance by rewriting heavy SQL queries, adding targeted indexes and introducing Redis caching, cutting API and page-load latency.",
       ],
       stack: ["Node.js", "Python", "PostgreSQL", "Redis", "LLMs"],
+    },
+    {
+      id: "mprar",
+      chapter: "04",
+      company: "MPRAR (UK client)",
+      companyUrl: "https://mprar.com/",
+      role: "Freelance Full-Stack Engineer",
+      period: "Feb 2026 — Present",
+      location: "Remote · UK",
+      headline: "Building Central and Pulse, a workforce SaaS used by 28 companies.",
+      bullets: [
+        "Build the Central admin portal and Pulse employee app: clock-in/out with shift verification, timesheets, HR records, training and leave approvals.",
+        "Role-based access across companies, multi-company subscription billing, and PostgreSQL transactions for audited attendance data.",
+        "The platform serves 1,000+ users across 28 companies (17 paying), and the work is helping the client scale and grow revenue.",
+      ],
+      stack: ["React", "Node.js", "PostgreSQL", "REST APIs", "RBAC"],
+      current: true,
+      freelance: true,
     },
     {
       id: "kuanta",

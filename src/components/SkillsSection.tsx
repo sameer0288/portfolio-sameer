@@ -4,7 +4,7 @@ export function SkillsSection() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="">
           <div>
             <p className="kicker">Stack</p>
             <h2 id="skills-title" className="display mt-5 text-5xl sm:text-7xl">What I work with.</h2>

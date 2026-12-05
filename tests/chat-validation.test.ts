@@ -77,7 +77,7 @@ test("C# / .NET question points to SlotSync", () => {
 test("Routing: intro, single skills and named projects reach the right passage", () => {
   assert.equal(answerQuestion("Tell me about Sameer").sources[0], "Profile");
   assert.equal(answerQuestion("Is he good at React?").sources[0], "Skills");
-  assert.equal(answerQuestion("Tell me about MPRAR").sources[0], "MPRAR — Central & Pulse");
+  assert.ok(answerQuestion("Tell me about MPRAR").sources[0].startsWith("MPRAR"));
   assert.equal(answerQuestion("Agentic AI experience?").sources[0], "GenAI work");
 });
 
@@ -100,5 +100,13 @@ test("Provider falls back to retrieval when no key is configured", async () => {
   if (!provider.isConfigured()) {
     assert.equal(res.isFallback, true);
     assert.equal(res.provider, "deterministic-kb");
+  }
+});
+
+test("Freelance questions say MPRAR since Feb 2026 and offer a way to start a project", () => {
+  for (const q of ["Is he available for freelance work?", "What is he working on currently?", "Can I hire him for a contract project?"]) {
+    const a = answerQuestion(q);
+    assert.equal(a.sources[0], "Freelance work", q);
+    assert.ok(a.content.includes("Feb 2026") && a.content.includes("MPRAR"), q);
   }
 });

@@ -5,21 +5,37 @@ export function Chapters() {
   return (
     <section id="chapters" aria-labelledby="chapters-title" className="section bg-[var(--paper-2)]">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="">
           <div>
             <p className="kicker">Experience</p>
             <h2 id="chapters-title" className="display mt-5 text-5xl sm:text-7xl">Chapters.</h2>
           </div>
-          <p className="max-w-sm text-[var(--ink-2)]">Four teams, from a SaaS internship to banking, AI search and healthcare. Latest first.</p>
+          <p className="max-w-sm text-[var(--ink-2)]">From a SaaS internship to banking, AI search, healthcare and freelance work for a UK client. Latest first.</p>
         </div>
 
         <ol className="border-t border-[var(--line-strong)]">
           {PORTFOLIO_DATA.experience.map((e) => (
-            <li key={e.id} className="grid gap-6 border-b border-[var(--line-strong)] py-10 md:grid-cols-[220px_1fr] md:gap-10">
+            <li key={e.id} data-reveal="" className="grid gap-6 border-b border-[var(--line-strong)] py-10 md:grid-cols-[220px_1fr] md:gap-10">
               <div>
                 <p className="font-mono text-sm text-[var(--red)]">Ch. {e.chapter}</p>
                 <p className="mt-3 font-display text-sm font-extrabold uppercase tracking-[0.12em]">{e.period}</p>
                 <p className="label mt-1">{e.location}</p>
+                {(e.current || e.freelance) && (
+                  <p className="mt-3 flex flex-wrap gap-1.5">
+                    {e.current && (
+                      <span className="inline-flex items-center gap-1.5 bg-[var(--red)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">
+                        <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                          <span className="absolute inline-flex h-full w-full animate-ping bg-white opacity-75" />
+                          <span className="relative inline-flex h-1.5 w-1.5 bg-white" />
+                        </span>
+                        Now
+                      </span>
+                    )}
+                    {e.freelance && (
+                      <span className="border border-[var(--ink)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em]">Freelance</span>
+                    )}
+                  </p>
+                )}
               </div>
               <div>
                 <h3 className="display text-3xl sm:text-4xl">

@@ -105,10 +105,10 @@ test("Output: invented links are stripped, verified links kept", () => {
 });
 
 /* ---------- visuals ---------- */
-test("Visuals: experience gets a 4-step timeline, hiring gets metrics, contact gets actions", () => {
+test("Visuals: experience gets a 5-step timeline, hiring gets metrics, contact gets actions", () => {
   const exp = visualFor(answerQuestion("Walk me through his experience").passages[0]?.id);
   assert.equal(exp?.type, "timeline");
-  assert.equal(exp?.type === "timeline" && exp.items.length, 4);
+  assert.equal(exp?.type === "timeline" && exp.items.length, 5);
 
   const hire = visualFor(answerQuestion("Why should we hire him?").passages[0]?.id);
   assert.equal(hire?.type, "metrics");

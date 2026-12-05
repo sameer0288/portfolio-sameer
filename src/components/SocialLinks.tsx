@@ -2,9 +2,9 @@
 
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 import { useResumeModal } from "@/context/ResumeModalContext";
-import { GithubIcon, LinkedinIcon, MailIcon, ResumeIcon } from "./BrandIcons";
+import { GithubIcon, LinkedinIcon, MailIcon, ResumeIcon, XIcon } from "./BrandIcons";
 
-const { github, linkedin, email } = PORTFOLIO_DATA.personal;
+const { github, linkedin, email, x } = PORTFOLIO_DATA.personal;
 
 /** GitHub, LinkedIn, Gmail and résumé: one click each, everywhere they appear. */
 export function SocialLinks({ className = "" }: { className?: string }) {
@@ -16,6 +16,9 @@ export function SocialLinks({ className = "" }: { className?: string }) {
       </a>
       <a href={linkedin} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="LinkedIn profile" title="LinkedIn">
         <LinkedinIcon />
+      </a>
+      <a href={x} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="X (Twitter) profile" title="X / Twitter">
+        <XIcon />
       </a>
       <a href={`mailto:${email}`} className="icon-btn" aria-label={`Email ${email}`} title={email}>
         <MailIcon />

@@ -5,7 +5,7 @@ export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="section bg-[var(--paper-2)]">
       <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr]">
-        <div>
+        <div data-reveal="">
           <p className="kicker">About</p>
           <h2 id="about-title" className="display mt-5 text-5xl sm:text-6xl">Fixing what slows teams down.</h2>
           <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-[var(--ink-2)]">

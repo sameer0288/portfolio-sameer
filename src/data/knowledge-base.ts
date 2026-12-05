@@ -76,7 +76,7 @@ ${link("Download his résumé", P.resumeUrl)} or email ${link(P.email, `mailto:$
     id: "experience",
     title: "Experience",
     aliases: ["experience", "work history", "career", "background", "companies", "jobs", "roles", "employers", "years of experience", "worked"],
-    answer: `Sameer has **${P.years} years** of experience across four teams:
+    answer: `Sameer has **${P.years} years** of experience, including current freelance work for a UK client:
 ${PORTFOLIO_DATA.experience.map((e) => `- **${e.company === "Tata Consultancy Services (TCS)" ? "TCS" : e.company}** (${e.period}): ${e.role}. ${e.headline}`).join("\n")}`,
     followUps: ["What did he build at Kuanta?", "What does he do at Techdome?", "What was his impact at TCS?"],
   },
@@ -157,12 +157,13 @@ Contact: ${P.phone} · ${link(P.email, `mailto:${P.email}`)}`,
   {
     id: "contact",
     title: "Contact",
-    aliases: ["contact", "email", "gmail", "phone", "reach", "call", "linkedin", "github", "talk", "message"],
+    aliases: ["contact", "email", "gmail", "phone", "reach", "call", "linkedin", "github", "twitter", "x.com", "talk", "message"],
     answer: `You can reach Sameer directly:
 - **Email:** ${link(P.email, `mailto:${P.email}`)}
 - **Phone:** ${P.phone}
 - **LinkedIn:** ${link("linkedin.com/in/sameer0288", P.linkedin)}
-- **GitHub:** ${link("github.com/sameer0288", P.github)}`,
+- **GitHub:** ${link("github.com/sameer0288", P.github)}
+- **X / Twitter:** ${link("x.com/sameerxdev", P.x)}`,
     followUps: ["Is he open to relocate?", "Download his résumé", "Why should we hire him?"],
   },
   {
@@ -189,6 +190,18 @@ ${PORTFOLIO_DATA.achievements.map((a) => `- ${a}`).join("\n")}
     followUps: ["Walk me through his experience", "Show me his projects", "Download his résumé"],
   },
   {
+    id: "freelance",
+    title: "Freelance work",
+    aliases: ["freelance", "freelancer", "freelancing", "contract", "contractor", "side project", "client work", "hire for a project", "available for freelance", "currently working on", "what is he working on", "current project", "uk client"],
+    answer: `Yes, Sameer does freelance and contract work. **Since ${P.freelance.since}** he has been building **${P.freelance.client}** for a UK client (${link("mprar.com", P.freelance.clientUrl)}), alongside his full-time role:
+- ${P.freelance.what}
+- Clock-in/out with shift verification, timesheets, HR, training and leave, with role-based access across companies
+- The platform serves **1,000+ users across 28 companies (17 paying)**
+
+He builds SaaS products, admin portals, APIs and AI features end to end. To discuss a project, email ${link(P.email, `mailto:${P.email}?subject=Freelance%20project`)}.`,
+    followUps: ["Tell me about MPRAR", "What is his tech stack?", "Why should we hire him?"],
+  },
+  {
     id: "approach",
     title: "How Sameer works",
     aliases: ["vision", "approach", "philosophy", "values", "goals", "motivation", "how does he work", "work style", "what drives", "mindset", "culture fit"],
@@ -208,7 +221,7 @@ const INDEX = buildIndex(KNOWLEDGE_CHUNKS);
 /** Links the assistant may show: only ones that appear in the verified knowledge or profile. */
 export const ALLOWED_URLS = collectUrls([
   ...KNOWLEDGE_CHUNKS.map((c) => c.answer),
-  P.github, P.linkedin, P.portfolio, P.resumeUrl, P.resumeDriveView, `mailto:${P.email}`,
+  P.github, P.linkedin, P.x, P.portfolio, P.resumeUrl, P.resumeDriveView, `mailto:${P.email}`,
 ]);
 
 /* ---------- visual answer cards (structured data; the client renders it, no HTML) ---------- */
@@ -225,6 +238,7 @@ const ACTIONS: Visual = {
     { label: "Email Sameer", href: `mailto:${P.email}` },
     { label: "LinkedIn", href: P.linkedin },
     { label: "GitHub", href: P.github },
+    { label: "X / Twitter", href: P.x },
     { label: "Download résumé", href: P.resumeUrl },
   ],
 };
@@ -249,6 +263,7 @@ export function visualFor(chunkId: string | undefined): Visual | undefined {
     case "skills":
       return { type: "skills", groups: PORTFOLIO_DATA.skills };
     case "contact":
+    case "freelance":
     case "resume":
     case "availability":
     case "approach":
