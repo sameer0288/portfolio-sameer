@@ -1,12 +1,16 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import type { Visual } from "@/data/knowledge-base";
+import { useResumeModal } from "@/context/ResumeModalContext";
+import { ChatVisual } from "./ChatVisual";
 
 interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
   sources?: string[];
+  visual?: Visual | null;
 }
 
 const OPEN_EVENT = "open-portfolio-chat";
@@ -66,6 +70,7 @@ function Markdown({ text }: { text: string }) {
 }
 
 export function ChatAssistant() {
+  const { openResume } = useResumeModal();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -100,7 +105,7 @@ export function ChatAssistant() {
         setError(res.status === 429 ? "Too many questions at once. Give it a minute." : data.error || "The assistant couldn't answer just now.");
         return;
       }
-      setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: "assistant", content: data.content, sources: data.sources }]);
+      setMessages((prev) => [...prev, { id: `a-${Date.now()}`, role: "assistant", content: data.content, sources: data.sources, visual: data.visual }]);
       const asked = new Set(history.filter((m) => m.role === "user").map((m) => m.content.toLowerCase()));
       setSuggestions(Array.isArray(data.followUps) ? data.followUps.filter((s: string) => !asked.has(s.toLowerCase())) : []);
     } catch {
@@ -140,7 +145,7 @@ export function ChatAssistant() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-4 right-4 z-50 flex items-center gap-2.5 border border-[var(--ink)] bg-[var(--ink)] px-4 py-3 font-display text-xs sm:bottom-5 sm:right-5 sm:gap-3 sm:px-5 sm:py-3.5 sm:text-sm font-extrabold uppercase tracking-[0.12em] text-white shadow-[6px_6px_0_var(--red)] transition hover:-translate-y-0.5"
+          className="chat-launcher fixed bottom-4 right-4 z-50 flex items-center gap-2.5 border border-[var(--ink)] bg-[var(--ink)] px-4 py-3 font-display text-xs sm:bottom-5 sm:right-5 sm:gap-3 sm:px-5 sm:py-3.5 sm:text-sm font-extrabold uppercase tracking-[0.12em] text-white shadow-[6px_6px_0_var(--red)] transition hover:-translate-y-0.5"
         >
           <span className="h-2.5 w-2.5 animate-blink bg-[var(--red)]" aria-hidden="true" />
           Ask my AI
@@ -151,14 +156,21 @@ export function ChatAssistant() {
         <section
           role="dialog"
           aria-label="Ask Sameer's AI assistant"
-          className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] flex-col border-[var(--ink)] bg-[var(--paper)] sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[620px] sm:max-h-[calc(100vh-40px)] sm:w-[420px] sm:border sm:shadow-[8px_8px_0_var(--red)]"
+          className="chat-panel fixed inset-x-0 top-0 z-50 flex h-[100dvh] flex-col border-[var(--ink)] bg-[var(--paper)] sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[620px] sm:max-h-[calc(100vh-40px)] sm:w-[420px] sm:border sm:shadow-[8px_8px_0_var(--red)]"
         >
           <header className="flex items-center justify-between gap-3 bg-[var(--ink)] px-4 py-3 text-white">
             <div>
               <p className="font-display text-base font-extrabold uppercase tracking-tight">Ask about Sameer</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">RAG over his verified profile</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">RAG · verified profile</p>
             </div>
             <div className="flex gap-1">
+              <button
+                type="button"
+                onClick={() => openResume()}
+                className="px-2 py-1 font-mono text-[11px] uppercase text-white/70 hover:text-white"
+              >
+                Résumé
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -183,6 +195,7 @@ export function ChatAssistant() {
               ) : (
                 <div key={m.id} className="mr-6 border-l-4 border-[var(--red)] bg-white px-4 py-3 text-[15px] leading-relaxed">
                   <Markdown text={m.content} />
+                  {m.visual && <ChatVisual visual={m.visual} />}
                   {m.sources && m.sources.length > 0 && (
                     <p className="mt-3 flex flex-wrap gap-1.5">
                       {m.sources.map((s) => (

@@ -1,0 +1,31 @@
+# Netlify build settings for the Next.js portfolio.
+# Netlify detects Next.js and adds its runtime automatically; security headers live in next.config.ts
+# so they apply on every host and can be tested locally.
+
+[build]
+  # Tests run before every deploy: a failing test blocks the release.
+  command = "npm test && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# Long-lived caching for fingerprinted build assets and fonts.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Résumé PDF: cache for a day so updates show up quickly.
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Environment variables to set in Netlify (Site configuration → Environment variables), never in this file:
+#   NEXT_PUBLIC_SITE_URL      e.g. https://sameerxdev.netlify.app
+#   GOOGLE_SITE_VERIFICATION  content value from Google Search Console's HTML tag
+#   OPENROUTER_API_KEY        optional, enables generated chatbot answers
+#   SMTP_PASS                 optional, enables contact-form email delivery

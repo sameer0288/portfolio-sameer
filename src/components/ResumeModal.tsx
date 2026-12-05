@@ -37,7 +37,7 @@ export function ResumeModal() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-strong)] px-4 py-3">
           <p className="font-display text-lg font-extrabold uppercase">Sameer Ali · Résumé</p>
           <div className="flex items-center gap-2">
-            <a href={resumeUrl} download className="btn-red px-3 py-2 text-xs">Download</a>
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-red px-3 py-2 text-xs">Download</a>
             <a href={resumeDriveView} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-2 text-xs">
               Drive <ArrowUpRight />
             </a>

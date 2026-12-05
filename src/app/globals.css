@@ -128,6 +128,21 @@
   text-underline-offset: 3px;
 }
 
+/* Netlify can inject a "Powered by Netlify" badge (bottom-right, fixed). Keep the chat clear of it. */
+body:has(#nl-badge-frame) .chat-launcher {
+  bottom: 76px;
+}
+@media (min-width: 640px) {
+  body:has(#nl-badge-frame) .chat-panel {
+    bottom: 76px;
+  }
+}
+@media (max-width: 639px) {
+  body:has(#nl-badge-frame) .chat-panel form {
+    margin-bottom: 64px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

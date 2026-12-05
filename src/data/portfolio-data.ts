@@ -60,7 +60,8 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/sameer0288",
     linkedin: "https://www.linkedin.com/in/sameer0288/",
     portfolio: "https://sameerxdev.netlify.app/",
-    resumeUrl: "/Sameer_Ali_Resume.pdf",
+    // Google Drive is the single source of truth for the résumé: update the Drive file and the site follows.
+    resumeUrl: `https://drive.google.com/uc?export=download&id=${RESUME_DRIVE_ID}`,
     resumeDriveView: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/view?usp=sharing`,
     resumeDrivePreview: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/preview`,
     avatarUrl: "/images/sameer.jpg",

@@ -46,7 +46,7 @@ test("GrowZa answer has QR ordering and the live link", () => {
 
 test("Résumé answer links the PDF and the email", () => {
   const reply = getDeterministicFallback("Download Sameer's resume");
-  assert.ok(reply.includes("/Sameer_Ali_Resume.pdf"));
+  assert.ok(reply.includes("1Bj-riZSYqMKnxaRKNktDy7L4Fc8shkgX"), "links the Google Drive résumé");
   assert.ok(reply.includes("sameersheikh0288@gmail.com"));
 });
 

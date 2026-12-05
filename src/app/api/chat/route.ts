@@ -4,6 +4,9 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limiter";
 
 export const runtime = "nodejs";
 
+const MAX_BODY_BYTES = 16_000;
+const MAX_MESSAGES = 12;
+
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req);
@@ -27,7 +30,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json().catch(() => null);
+    // Read at most MAX_BODY_BYTES; reject anything bigger before parsing.
+    const raw = await req.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+    let body: { messages?: unknown } | null = null;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      body = null;
+    }
     if (!body || !Array.isArray(body.messages) || body.messages.length === 0) {
       return NextResponse.json(
         { error: "Invalid request payload. Expected { messages: Array<{role, content}> }" },
@@ -35,17 +48,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Validate and sanitize messages
+    // Keep the last MAX_MESSAGES turns; only "user"/"assistant" roles, plain text, 600 chars each.
     const sanitizedMessages: ChatMessage[] = [];
-    for (const msg of body.messages) {
+    for (const msg of body.messages.slice(-MAX_MESSAGES)) {
       if (typeof msg !== "object" || msg === null) continue;
-      const role = msg.role === "assistant" ? "assistant" : "user";
-      const rawContent = typeof msg.content === "string" ? msg.content.trim() : "";
-      
+      const m = msg as { role?: unknown; content?: unknown };
+      const role = m.role === "assistant" ? "assistant" : "user";
+      const rawContent = typeof m.content === "string" ? m.content.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim() : "";
       if (!rawContent) continue;
-      // Cap individual message length at 600 characters
-      const content = rawContent.slice(0, 600);
-      sanitizedMessages.push({ role, content });
+      sanitizedMessages.push({ role, content: rawContent.slice(0, 600) });
     }
 
     if (sanitizedMessages.length === 0) {
@@ -64,6 +75,8 @@ export async function POST(req: NextRequest) {
         note: result.note,
         sources: result.sources ?? [],
         followUps: result.followUps ?? [],
+        visual: result.visual ?? null,
+        blocked: result.blocked ?? null,
       },
       {
         status: 200,

@@ -19,7 +19,7 @@ export function ResumeSection() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <button type="button" onClick={() => openResume()} className="btn-red">Preview full screen</button>
-            <a href={resumeUrl} download className="btn-ghost">Download PDF</a>
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">Download PDF</a>
           </div>
           <a href={resumeDriveView} target="_blank" rel="noopener noreferrer" className="ulink mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase">
             Open in Google Drive <ArrowUpRight />
