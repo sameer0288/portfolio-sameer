@@ -14,6 +14,9 @@
     --line-strong: rgba(20, 20, 20, 0.85);
     --red: #e5341d;
     --red-ink: #ffffff;
+    --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+    --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
   * {
