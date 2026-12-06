@@ -25,15 +25,14 @@ export function Hero() {
           Hey <span className="wave inline-block origin-[70%_70%]" role="img" aria-label="waving hand">👋</span>, I&apos;m Sameer
         </p>
 
-        <h1 className="mt-5 font-display text-[11vw] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--ink)] sm:text-6xl lg:text-[74px]">
           <InspectorText
+            className="mt-5 font-display text-[11vw] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--ink)] sm:text-6xl lg:text-[74px]"
             segments={[
               { text: "I build full-stack products and " },
               { text: "GenAI systems", className: "text-[var(--red)]" },
               { text: " that ship." },
             ]}
           />
-        </h1>
 
         <p className="mt-10 max-w-2xl text-lg leading-relaxed text-[var(--ink-2)] sm:text-xl">
           In 2023 I was writing Node.js APIs as an intern. Since then I&apos;ve tuned PostgreSQL for{" "}
@@ -48,7 +47,7 @@ export function Hero() {
           {PATH.map((step, i) => (
             <li key={step} className="flex items-center gap-3">
               <a
-                href="#chapters"
+                href="/chapters"
                 className={`border-b-2 pb-0.5 font-display text-sm font-extrabold uppercase tracking-[0.14em] ${
                   i === PATH.length - 1 ? "border-[var(--red)] text-[var(--red)]" : "border-[var(--ink)]"
                 }`}
@@ -61,7 +60,7 @@ export function Hero() {
         </ol>
 
         <div className="mt-12 flex flex-wrap gap-3">
-          <a href="#work" className="btn-red">See the work</a>
+          <a href="/work" className="btn-red">See the work</a>
           <button type="button" onClick={() => openChat()} className="btn-ghost">
             <span className="h-2 w-2 animate-blink bg-[var(--red)]" aria-hidden="true" /> Ask my AI about me
           </button>
@@ -85,7 +84,7 @@ export function Hero() {
           <p className="inline-block bg-[var(--red)] px-3 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white">
             Open to work · relocate
           </p>
-          <a href="#freelance" className="inline-flex items-center gap-2 border border-[var(--ink)] px-3 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.16em] hover:bg-[var(--ink)] hover:text-white">
+          <a href="/freelance" className="inline-flex items-center gap-2 border border-[var(--ink)] px-3 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.16em] hover:bg-[var(--ink)] hover:text-white">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping bg-[var(--red)] opacity-75" />
               <span className="relative inline-flex h-2 w-2 bg-[var(--red)]" />

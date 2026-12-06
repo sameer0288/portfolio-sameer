@@ -12,6 +12,7 @@ import { ResumeModal } from "@/components/ResumeModal";
 import { ResumeModalProvider } from "@/context/ResumeModalContext";
 import { SEO, SITE_URL, personJsonLd } from "@/lib/site";
 import { RevealObserver } from "@/components/motion/RevealObserver";
+import { SectionRouter } from "@/components/SectionRouter";
 
 
 export const metadata: Metadata = {
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen font-sans">
         <RevealObserver />
+        <SectionRouter />
         <script
           type="application/ld+json"
           // Static, trusted data; "<" is escaped so it can never close the script tag.

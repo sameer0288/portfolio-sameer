@@ -58,7 +58,7 @@ export function ConnectCard() {
             <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-2xl bg-[var(--ink)] px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5">
               <MailIcon /> Contact
             </a>
-            <a href="#work" className="inline-flex items-center gap-2 rounded-2xl border border-[var(--line)] bg-white px-5 py-3 font-semibold transition hover:-translate-y-0.5">
+            <a href="/work" className="inline-flex items-center gap-2 rounded-2xl border border-[var(--line)] bg-white px-5 py-3 font-semibold transition hover:-translate-y-0.5">
               See projects <span aria-hidden="true">→</span>
             </a>
           </div>

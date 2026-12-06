@@ -11,7 +11,7 @@ export function Footer() {
           <a href={linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
           <a href={x} target="_blank" rel="noopener noreferrer" className="hover:text-white">X</a>
           <a href={`mailto:${email}`} className="hover:text-white">Email</a>
-          <a href="#top" className="hover:text-white">Top ↑</a>
+          <a href="/" className="hover:text-white">Top ↑</a>
         </p>
       </div>
     </footer>
