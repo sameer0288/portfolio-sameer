@@ -25,8 +25,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Vercel & IDE
-.vercel
+# IDE
 .vscode/
 .idea/
 *.swp

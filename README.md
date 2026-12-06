@@ -43,7 +43,7 @@ npm run build
 All public copy comes from `src/data/portfolio-data.ts`, checked against the résumé PDF in `public/`.
 
 - **Techdome** (Jun 2026 – Present): SDE-1, EMR platform, Node.js / Python, PostgreSQL
-- **Kuanta** (Dec 2025 – Jun 2026): FastAPI service, 3M+ records in Milvus
+- **Kuanta AI**, Gen AI Full Stack Developer (Dec 2025 – Jun 2026): FastAPI service, 3M+ records in Milvus
 - **Tata Consultancy Services** (Oct 2024 – Dec 2025): SBI YONO 2.0, about 30% PostgreSQL latency reduction
 - **Markoknow** (Jan 2023 – Sep 2024): Node.js and Redis, about 60% latency reduction, Silver Belt certificate `110080`
 
@@ -137,4 +137,4 @@ public/Sameer_Ali_Resume.pdf
 
 ## Deployment
 
-Import the repo in Vercel. Add `OPENROUTER_API_KEY` and SMTP variables only if you want those paths. Without them, the assistant and contact form still work: retrieval answers locally, and the contact form offers a mail link.
+Hosted on Netlify (`netlify.toml`): each push to `main` runs the tests and builds the site. Add `OPENROUTER_API_KEY` and SMTP variables only if you want those paths. Without them, the assistant and contact form still work: retrieval answers locally, and the contact form offers a mail link.

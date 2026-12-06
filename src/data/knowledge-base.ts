@@ -14,7 +14,7 @@ export const DEFAULT_FOLLOW_UPS = [
 const HELP_ANSWER = `I'm Sameer's portfolio assistant. I answer from his verified profile only, so I can't help with that one.
 
 Ask me about:
-- **Experience**: Techdome, Kuanta, TCS, Markoknow
+- **Experience**: Techdome, Kuanta AI (Gen AI Full Stack Developer), TCS, Markoknow
 - **Projects**: Kuanta deal scouting, MPRAR, GrowZa, RFP automation, SlotSync (.NET), LeadPilot, JourneyWise AI
 - **Skills, education, availability or how to contact him**
 

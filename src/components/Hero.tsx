@@ -6,7 +6,7 @@ import { openChat } from "./ChatAssistant";
 import { InspectorText } from "./motion/InspectorText";
 
 const { personal } = PORTFOLIO_DATA;
-const PATH = ["Markoknow", "TCS", "Kuanta", "MPRAR · freelance", "Techdome"];
+const PATH = ["Markoknow", "TCS", "Kuanta AI", "MPRAR · freelance", "Techdome"];
 
 export function Hero() {
   const rows: [string, string][] = [

@@ -253,9 +253,9 @@ export const PORTFOLIO_DATA = {
     {
       id: "kuanta",
       chapter: "03",
-      company: "Kuanta",
+      company: "Kuanta AI",
       companyUrl: "https://kuanta.ai/",
-      role: "Software Engineer, Full Stack & AI Systems",
+      role: "Gen AI Full Stack Developer",
       period: "Dec 2025 — Jun 2026",
       location: "Remote",
       headline: "AI deal scouting over 10M+ startup records.",
